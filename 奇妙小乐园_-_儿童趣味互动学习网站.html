@@ -1,0 +1,3692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="奇妙小乐园">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23FFF7D6'/%3E%3Ccircle cx='60' cy='64' r='38' fill='%23F59E0B'/%3E%3Ccircle cx='44' cy='56' r='13' fill='%23FFFFFF'/%3E%3Ccircle cx='76' cy='56' r='13' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='56' r='6' fill='%231E293B'/%3E%3Ccircle cx='74' cy='56' r='6' fill='%231E293B'/%3E%3Cpolygon points='60,64 52,75 68,75' fill='%23EA580C'/%3E%3Cpath d='M30 34 L42 44 L36 26 Z' fill='%23D97706'/%3E%3Cpath d='M90 34 L78 44 L84 26 Z' fill='%23D97706'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23FFF7D6'/%3E%3Ccircle cx='60' cy='64' r='38' fill='%23F59E0B'/%3E%3Ccircle cx='44' cy='56' r='13' fill='%23FFFFFF'/%3E%3Ccircle cx='76' cy='56' r='13' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='56' r='6' fill='%231E293B'/%3E%3Ccircle cx='74' cy='56' r='6' fill='%231E293B'/%3E%3Cpolygon points='60,64 52,75 68,75' fill='%23EA580C'/%3E%3Cpath d='M30 34 L42 44 L36 26 Z' fill='%23D97706'/%3E%3Cpath d='M90 34 L78 44 L84 26 Z' fill='%23D97706'/%3E%3C/svg%3E">
+    <title>奇妙小乐园 - 儿童趣味互动学习网站</title>
+    <style>
+        /* ==================== 基础变量与全局重置 ==================== */
+        :root {
+            --bg-cream: #FFFDF5;
+            --text-main: #3F3F5A;
+            --text-muted: #767694;
+            --white: #FFFFFF;
+
+            --coral: #FF6B81;
+            --coral-dark: #E04B63;
+            --coral-light: #FFF0F3;
+            --coral-border: #FFD1DA;
+
+            --sky: #38BDF8;
+            --sky-dark: #0284C7;
+            --sky-light: #F0F9FF;
+            --sky-border: #BAE6FD;
+
+            --mint: #34D399;
+            --mint-dark: #059669;
+            --mint-light: #ECFDF5;
+            --mint-border: #A7F3D0;
+
+            --lavender: #A78BFA;
+            --lavender-dark: #7C3AED;
+            --lavender-light: #F5F3FF;
+            --lavender-border: #DDD6FE;
+
+            --amber: #FBBF24;
+            --amber-dark: #D97706;
+            --amber-light: #FFFBEB;
+            --amber-border: #FDE68A;
+
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --radius-pill: 9999px;
+
+            --shadow-sm: 0 3px 10px rgba(63, 63, 90, 0.06);
+            --shadow-md: 0 8px 20px rgba(63, 63, 90, 0.08);
+            --shadow-lg: 0 14px 32px rgba(63, 63, 90, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", sans-serif;
+            background-color: var(--bg-cream);
+            background-image:
+                radial-gradient(#FFE6B8 1.6px, transparent 1.6px),
+                radial-gradient(#D5F2F8 1.6px, var(--bg-cream) 1.6px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: var(--text-main);
+            user-select: none;
+            -webkit-user-select: none;
+            padding-bottom: 40px;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: inherit;
+            outline: none;
+            touch-action: manipulation;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: default;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== 动画效果 ==================== */
+        @keyframes popBounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.09); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px) rotate(-1.5deg); }
+            75% { transform: translateX(7px) rotate(1.5deg); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes starSpin {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.4) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+            70% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+
+        @keyframes waveBar {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .animate-pop { animation: popBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .animate-shake { animation: gentleShake 0.36s ease-in-out; }
+        .animate-star { animation: starSpin 0.55s ease-out; }
+        .speaking-active {
+            animation: pulseRing 1.1s infinite;
+            border-color: var(--amber) !important;
+        }
+
+        .candy-btn {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+        }
+        .candy-btn:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        /* ==================== 全屏彩带画布 ==================== */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        /* ==================== 顶部唯一导航栏 ==================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--amber-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            min-width: 0;
+            min-height: 44px;
+        }
+
+        .brand-mascot {
+            font-size: 30px;
+            line-height: 1;
+            display: inline-block;
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--sky-dark);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .star-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--amber-light);
+            border: 2px solid var(--amber-border);
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            font-weight: 900;
+            color: var(--amber-dark);
+            font-size: 16px;
+            min-height: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .icon-circle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-voice {
+            background: var(--sky-light);
+            border: 2px solid var(--sky-border);
+        }
+
+        .btn-sound {
+            background: var(--mint-light);
+            border: 2px solid var(--mint-border);
+        }
+
+        .btn-sound.muted {
+            background: #F1F5F9;
+            border-color: #CBD5E1;
+        }
+
+        /* ==================== 朗读中悬浮状态胶囊 ==================== */
+        .speaking-pill {
+            position: fixed;
+            top: 68px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--amber);
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: var(--shadow-md);
+            border: 2px solid #FFFFFF;
+            pointer-events: none;
+        }
+
+        .sound-wave {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.5px;
+            height: 14px;
+        }
+
+        .sound-wave span {
+            width: 3px;
+            height: 100%;
+            background: #FFFFFF;
+            border-radius: 99px;
+            animation: waveBar 0.7s ease-in-out infinite;
+        }
+
+        .sound-wave span:nth-child(2) { animation-delay: 0.15s; }
+        .sound-wave span:nth-child(3) { animation-delay: 0.3s; }
+
+        /* ==================== 主容器与 2x2 模块导航 ==================== */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 12px 12px 24px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .nav-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 10px;
+            min-height: 52px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 900;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-bottom-width: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-tab .tab-icon {
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .nav-tab[data-module="literacy"] { color: var(--coral-dark); border-color: var(--coral-border); }
+        .nav-tab[data-module="literacy"].active { background: var(--coral); color: #FFF; border-color: var(--coral-dark); }
+
+        .nav-tab[data-module="math"] { color: var(--sky-dark); border-color: var(--sky-border); }
+        .nav-tab[data-module="math"].active { background: var(--sky); color: #FFF; border-color: var(--sky-dark); }
+
+        .nav-tab[data-module="english"] { color: var(--mint-dark); border-color: var(--mint-border); }
+        .nav-tab[data-module="english"].active { background: var(--mint); color: #FFF; border-color: var(--mint-dark); }
+
+        .nav-tab[data-module="drawing"] { color: var(--lavender-dark); border-color: var(--lavender-border); }
+        .nav-tab[data-module="drawing"].active { background: var(--lavender); color: #FFF; border-color: var(--lavender-dark); }
+
+        /* ==================== 模块面板卡片 ==================== */
+        .module-panel {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 26px;
+            padding: 14px;
+            box-shadow: var(--shadow-md);
+            border: 3px solid #E2E8F0;
+        }
+
+        #panel-literacy { border-color: var(--coral-border); }
+        #panel-math { border-color: var(--sky-border); }
+        #panel-english { border-color: var(--mint-border); }
+        #panel-drawing { border-color: var(--lavender-border); }
+
+        /* 胶囊分段切换 */
+        .segmented {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 5px;
+            border-radius: 16px;
+            background: #F8FAFC;
+            margin-bottom: 12px;
+        }
+
+        .seg-coral { background: var(--coral-light); }
+        .seg-sky { background: var(--sky-light); }
+        .seg-mint { background: var(--mint-light); }
+
+        .seg-btn {
+            flex: 1 1 auto;
+            min-height: 42px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .seg-coral .seg-btn.active { background: var(--coral); color: #FFF; box-shadow: var(--shadow-sm); }
+        .seg-sky .seg-btn.active { background: var(--sky); color: #FFF; box-shadow: var(--shadow-sm); }
+        .seg-mint .seg-btn.active { background: var(--mint); color: #FFF; box-shadow: var(--shadow-sm); }
+
+        /* 横向可滑动分类条 */
+        .scroll-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 8px;
+            margin-bottom: 10px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .scroll-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .pill-btn {
+            flex-shrink: 0;
+            min-height: 38px;
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 800;
+            background: var(--amber-light);
+            color: var(--amber-dark);
+            border: 2px solid var(--amber-border);
+            white-space: nowrap;
+        }
+
+        .pill-btn.active {
+            background: var(--amber);
+            color: #FFFFFF;
+            border-color: var(--amber-dark);
+        }
+
+        /* 统计条与提示文字 */
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .stat-chip.fire {
+            background: #FFF7ED;
+            border-color: #FED7AA;
+            color: #EA580C;
+        }
+
+        .stat-chip.done {
+            background: var(--mint-light);
+            border-color: var(--mint-border);
+            color: var(--mint-dark);
+        }
+
+        .hint-text {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        /* ==================== 卡片网格（识字 / 英语） ==================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 480px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .study-card {
+            position: relative;
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-bottom-width: 4px;
+            border-radius: 20px;
+            padding: 12px 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: 126px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .learned-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--mint);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .study-card .card-emoji { font-size: 42px; line-height: 1.1; }
+        .study-card .card-sub { font-size: 13px; font-weight: 800; color: var(--text-muted); }
+        .study-card .card-title { font-size: 24px; font-weight: 900; color: var(--text-main); }
+
+        .color-swatch {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+            margin: 2px 0;
+        }
+
+        .number-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .number-big {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--sky-dark);
+        }
+
+        .number-dots {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--coral);
+            max-width: 90px;
+            line-height: 1.2;
+        }
+
+        .bg-tint-rose { background: #FFF1F2; border-color: #FECDD3; }
+        .bg-tint-amber { background: #FFFBEB; border-color: #FDE68A; }
+        .bg-tint-mint { background: #ECFDF5; border-color: #A7F3D0; }
+        .bg-tint-sky { background: #F0F9FF; border-color: #BAE6FD; }
+        .bg-tint-purple { background: #F5F3FF; border-color: #DDD6FE; }
+        .bg-tint-orange { background: #FFF7ED; border-color: #FED7AA; }
+
+        /* 26字母网格 */
+        .abc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        @media (min-width: 480px) {
+            .abc-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .abc-card {
+            border-radius: 18px;
+            border: 2px solid transparent;
+            border-bottom-width: 4px;
+            padding: 10px 6px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-height: 100px;
+        }
+
+        .abc-letter { font-size: 24px; font-weight: 900; }
+        .abc-letter small { font-size: 15px; opacity: 0.75; }
+        .abc-emoji { font-size: 26px; line-height: 1.1; }
+        .abc-word { font-size: 12px; font-weight: 800; color: var(--text-main); }
+
+        /* ==================== 听音/看图/拼词/数学答题区 ==================== */
+        .quiz-box {
+            background: var(--coral-light);
+            border: 2px solid var(--coral-border);
+            border-radius: 22px;
+            padding: 16px 12px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .quiz-box.sky { background: var(--sky-light); border-color: var(--sky-border); }
+        .quiz-box.mint { background: var(--mint-light); border-color: var(--mint-border); }
+
+        .quiz-title {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .big-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--amber);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 900;
+            min-height: 46px;
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            border-bottom: 4px solid var(--amber-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .big-picture-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 112px;
+            height: 112px;
+            border-radius: 28px;
+            background: #FFFFFF;
+            border: 3px solid var(--coral-border);
+            font-size: 64px;
+            line-height: 1;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 8px;
+        }
+
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .quiz-options-grid.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .quiz-option-btn {
+            background: #FFFFFF;
+            border: 2px solid var(--amber-border);
+            border-bottom-width: 4px;
+            border-radius: 20px;
+            padding: 14px 8px;
+            min-height: 82px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-option-btn.correct {
+            background: var(--mint-light);
+            border-color: var(--mint);
+        }
+
+        .quiz-option-btn.wrong {
+            background: var(--coral-light);
+            border-color: var(--coral);
+        }
+
+        /* 首字母拼词展示 */
+        .spell-word-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: #FFFFFF;
+            border: 2px solid var(--mint-border);
+            border-radius: 18px;
+            padding: 10px 22px;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--mint-dark);
+            margin: 8px 0 4px;
+        }
+
+        .spell-blank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 40px;
+            border-bottom: 4px solid var(--coral);
+            color: var(--coral);
+        }
+
+        .spell-letter-btn {
+            min-height: 68px;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: 900;
+            color: #FFFFFF;
+            border-bottom: 5px solid rgba(0, 0, 0, 0.16);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 数学专属样式 */
+        .math-types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .math-type-btn {
+            min-height: 44px;
+            padding: 8px 6px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            background: var(--sky-light);
+            border: 2px solid var(--sky-border);
+            color: var(--sky-dark);
+            text-align: center;
+        }
+
+        .math-type-btn.active {
+            background: var(--sky);
+            border-color: var(--sky-dark);
+            color: #FFFFFF;
+        }
+
+        .math-visual {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .math-count-grid {
+            display: grid;
+            grid-template-columns: repeat(5, auto);
+            justify-content: center;
+            gap: 6px;
+            background: #FFFFFF;
+            padding: 10px 14px;
+            border-radius: 18px;
+            border: 2px solid var(--sky-border);
+        }
+
+        .math-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            background: #FFFFFF;
+            padding: 8px 10px;
+            border-radius: 16px;
+            border: 2px solid var(--sky-border);
+            max-width: 190px;
+        }
+
+        .math-group.group-b {
+            border-color: var(--coral-border);
+            background: #FFF9FA;
+        }
+
+        .math-emoji {
+            font-size: 28px;
+            line-height: 1.1;
+            display: inline-block;
+            position: relative;
+        }
+
+        .math-emoji.crossed {
+            opacity: 0.35;
+            filter: grayscale(50%);
+        }
+
+        .math-emoji.crossed::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: -3px;
+            right: -3px;
+            height: 4px;
+            background: #EF4444;
+            border-radius: 4px;
+            transform: rotate(-28deg);
+        }
+
+        .math-equation {
+            display: inline-block;
+            background: #FFFFFF;
+            border: 2px solid var(--sky-border);
+            padding: 10px 20px;
+            border-radius: 18px;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--sky-dark);
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .math-ans-btn {
+            min-height: 68px;
+            padding: 14px 10px;
+            border-radius: 20px;
+            font-size: 30px;
+            font-weight: 900;
+            color: #FFFFFF;
+            border-bottom: 5px solid rgba(0, 0, 0, 0.18);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ans-c0 { background: #FF6B81; }
+        .ans-c1 { background: #FBBF24; }
+        .ans-c2 { background: #34D399; }
+        .ans-c3 { background: #38BDF8; }
+
+        /* ==================== 小小画板样式 ==================== */
+        .draw-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--lavender-light);
+            border: 2px solid var(--lavender-border);
+            border-radius: 16px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+
+        .draw-bar.warm {
+            background: var(--amber-light);
+            border-color: var(--amber-border);
+        }
+
+        .palette-row, .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .color-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid #FFFFFF;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .color-dot.active {
+            transform: scale(1.18);
+            box-shadow: 0 0 0 3px var(--lavender-dark);
+        }
+
+        .size-dot-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2px solid var(--lavender-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .size-dot-btn.active {
+            background: var(--lavender);
+            border-color: var(--lavender-dark);
+        }
+
+        .size-dot-btn span {
+            border-radius: 50%;
+            background: var(--lavender-dark);
+            display: block;
+        }
+
+        .size-dot-btn.active span {
+            background: #FFFFFF;
+        }
+
+        .tool-chip {
+            min-height: 36px;
+            padding: 6px 11px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            color: var(--text-main);
+        }
+
+        .tool-chip.active {
+            background: var(--lavender);
+            border-color: var(--lavender-dark);
+            color: #FFFFFF;
+        }
+
+        .tool-chip.danger {
+            background: var(--coral-light);
+            border-color: var(--coral-border);
+            color: var(--coral-dark);
+        }
+
+        .tool-chip.success {
+            background: var(--mint);
+            border-color: var(--mint-dark);
+            color: #FFFFFF;
+        }
+
+        .stamp-btn {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            font-size: 20px;
+            background: #FFFFFF;
+            border: 2px solid var(--amber-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stamp-btn.active {
+            background: var(--lavender);
+            border-color: var(--lavender-dark);
+        }
+
+        .canvas-wrap {
+            width: 100%;
+            height: 360px;
+            background: #FFFFFF;
+            border: 3px dashed var(--lavender-border);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #guideCanvas, #drawingCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        #guideCanvas {
+            pointer-events: none;
+        }
+
+        #drawingCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* ==================== Toast 鼓励气泡 & 自定义弹窗 ==================== */
+        .toast-bubble {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 80;
+            background: #FFFFFF;
+            border: 3px solid var(--amber);
+            border-radius: var(--radius-pill);
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--amber-dark);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toast-bubble.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            border: 4px solid var(--sky-border);
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .voice-select {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            background: #F8FAFC;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            font-family: inherit;
+            margin-bottom: 6px;
+        }
+
+        .api-key-box {
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 10px 12px;
+        }
+
+        .api-key-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .api-input {
+            flex: 1;
+            min-width: 0;
+            min-height: 40px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 2px solid #CBD5E1;
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .eye-btn {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 2px solid #CBD5E1;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .key-status-badge {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .key-status-badge.saved {
+            background: var(--mint-light);
+            color: var(--mint-dark);
+            border: 1px solid var(--mint-border);
+        }
+
+        .key-status-badge.empty {
+            background: #F1F5F9;
+            color: #475569;
+            border: 1px solid #CBD5E1;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--sky-dark);
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #F1F5F9;
+            font-weight: 900;
+            color: #64748B;
+        }
+
+        .setting-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .setting-group {
+            margin-bottom: 12px;
+        }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .choice-pill {
+            min-height: 44px;
+            padding: 10px 8px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .choice-pill.active {
+            background: var(--sky);
+            border-color: var(--sky-dark);
+            color: #FFFFFF;
+        }
+
+        .persona-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .persona-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 16px;
+            border: 2px solid #E2E8F0;
+            background: #FFFFFF;
+            text-align: left;
+        }
+
+        .persona-btn.active {
+            background: var(--coral-light);
+            border-color: var(--coral);
+        }
+
+        .persona-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .persona-emoji { font-size: 26px; }
+        .persona-name { font-size: 15px; font-weight: 900; color: var(--text-main); }
+        .persona-desc { font-size: 12px; color: var(--text-muted); font-weight: 700; }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--mint-light);
+            color: var(--mint-dark);
+            border: 1px solid var(--mint-border);
+            margin-bottom: 10px;
+        }
+
+        .test-sound-btn {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--mint);
+            border-bottom: 4px solid var(--mint-dark);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .modal-done-btn {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--sky);
+            border-bottom: 4px solid var(--sky-dark);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+    <!-- 庆祝彩带画布 -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- 顶部唯一导航栏 -->
+    <header class="app-header">
+        <div class="header-inner">
+            <button id="brandBtn" class="brand-btn candy-btn" type="button">
+                <span class="brand-mascot">🦉</span>
+                <span class="brand-title">奇妙小乐园</span>
+            </button>
+            <div class="header-actions">
+                <div class="star-badge" aria-label="小星星总数">
+                    <span id="starIcon">⭐</span>
+                    <span id="starCount">0</span>
+                </div>
+                <button id="voiceSettingsBtn" class="icon-circle-btn btn-voice candy-btn" type="button" title="声音小管家">🌸</button>
+                <button id="soundToggleBtn" class="icon-circle-btn btn-sound candy-btn" type="button" title="声音开关">🔊</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 正在朗读提示胶囊 -->
+    <div id="speakingPill" class="speaking-pill hidden">
+        <div class="sound-wave"><span></span><span></span><span></span></div>
+        <span>正在朗读...</span>
+    </div>
+
+    <!-- 主内容区 -->
+    <main class="container">
+        <!-- 2x2 模块主导航 -->
+        <nav class="nav-grid" id="mainNav">
+            <button class="nav-tab candy-btn active" data-module="literacy" type="button">
+                <span class="tab-icon">📖</span><span>趣味识字</span>
+            </button>
+            <button class="nav-tab candy-btn" data-module="math" type="button">
+                <span class="tab-icon">🔢</span><span>快乐数学</span>
+            </button>
+            <button class="nav-tab candy-btn" data-module="english" type="button">
+                <span class="tab-icon">🔤</span><span>英语启蒙</span>
+            </button>
+            <button class="nav-tab candy-btn" data-module="drawing" type="button">
+                <span class="tab-icon">🎨</span><span>小小画板</span>
+            </button>
+        </nav>
+
+        <!-- ==================== 模块 1：趣味识字 (64词 + 3模式) ==================== -->
+        <section id="panel-literacy" class="module-panel">
+            <div class="segmented seg-coral" id="litModeTabs">
+                <button class="seg-btn candy-btn active" data-lit-mode="cards" type="button">🎴 学习卡片</button>
+                <button class="seg-btn candy-btn" data-lit-mode="listen" type="button">🎧 听音找字</button>
+                <button class="seg-btn candy-btn" data-lit-mode="picture" type="button">🖼️ 看图选词</button>
+            </div>
+
+            <!-- 6大分类横向滑动条 -->
+            <div class="scroll-row" id="litFilterRow">
+                <button class="pill-btn candy-btn active" data-cat="all" type="button">全部(64)</button>
+                <button class="pill-btn candy-btn" data-cat="fruit" type="button">🍎 水果美食</button>
+                <button class="pill-btn candy-btn" data-cat="animal" type="button">🐼 可爱动物</button>
+                <button class="pill-btn candy-btn" data-cat="nature" type="button">🌈 自然天气</button>
+                <button class="pill-btn candy-btn" data-cat="daily" type="button">🚗 交通日常</button>
+                <button class="pill-btn candy-btn" data-cat="body" type="button">👀 身体部位</button>
+                <button class="pill-btn candy-btn" data-cat="antonym" type="button">⚖️ 常用反义词</button>
+            </div>
+
+            <!-- 模式 1：学习卡片 -->
+            <div id="litCardsView">
+                <div class="stats-bar">
+                    <span>👆 点击卡片听温柔朗读</span>
+                    <span class="stat-chip done">✅ 已学习 <span id="litLearnedCount">0</span>/64</span>
+                </div>
+                <div id="litCardsGrid" class="cards-grid"></div>
+            </div>
+
+            <!-- 模式 2：听音找字 -->
+            <div id="litListenView" class="hidden">
+                <div class="stats-bar">
+                    <div class="segmented seg-coral" id="litDiffTabs" style="margin-bottom:0; padding:3px;">
+                        <button class="seg-btn candy-btn active" data-lit-opt="4" type="button" style="min-height:34px; padding:4px 10px; font-size:12px;">4选1 轻松</button>
+                        <button class="seg-btn candy-btn" data-lit-opt="6" type="button" style="min-height:34px; padding:4px 10px; font-size:12px;">6选1 挑战</button>
+                    </div>
+                    <span class="stat-chip fire">🔥 连胜 <span id="litStreak">0</span></span>
+                </div>
+                <div class="quiz-box">
+                    <div class="quiz-title">仔细听声音，找出正确的词语吧！</div>
+                    <button id="litReplayBtn" class="big-action-btn candy-btn" type="button">🔊 再听一遍</button>
+                </div>
+                <div id="litListenOptions" class="quiz-options-grid"></div>
+            </div>
+
+            <!-- 模式 3：看图选词 -->
+            <div id="litPictureView" class="hidden">
+                <div class="stats-bar">
+                    <span>👀 看图认汉字，点大图可听提示</span>
+                    <span class="stat-chip fire">🔥 连胜 <span id="litPicStreak">0</span></span>
+                </div>
+                <div class="quiz-box">
+                    <button id="litPictureHintBtn" class="big-picture-btn candy-btn" type="button" title="点击听提示">🍎</button>
+                    <div class="quiz-title" style="margin-bottom:0; font-size:16px;">下面哪个词语对应上面的图片？</div>
+                </div>
+                <div id="litPictureOptions" class="quiz-options-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 模块 2：快乐数学 (3难度 × 6题型) ==================== -->
+        <section id="panel-math" class="module-panel hidden">
+            <!-- 3档难度选择 -->
+            <div class="segmented seg-sky" id="mathDiffTabs">
+                <button class="seg-btn candy-btn active" data-math-diff="easy" type="button">🌱 启蒙(10以内)</button>
+                <button class="seg-btn candy-btn" data-math-diff="medium" type="button">🚀 进阶(20以内)</button>
+                <button class="seg-btn candy-btn" data-math-diff="hard" type="button">🏆 挑战(50以内)</button>
+            </div>
+
+            <!-- 6种题型网格 -->
+            <div class="math-types-grid" id="mathTypeTabs">
+                <button class="math-type-btn candy-btn active" data-math-type="count" type="button">🍓 数一数</button>
+                <button class="math-type-btn candy-btn" data-math-type="add" type="button">➕ 加法</button>
+                <button class="math-type-btn candy-btn" data-math-type="sub" type="button">➖ 减法</button>
+                <button class="math-type-btn candy-btn" data-math-type="compare" type="button">⚖️ 比大小</button>
+                <button class="math-type-btn candy-btn" data-math-type="pattern" type="button">🧩 找规律</button>
+                <button class="math-type-btn candy-btn" data-math-type="mixed" type="button">🎯 综合闯关</button>
+            </div>
+
+            <div class="stats-bar">
+                <span class="stat-chip fire">🔥 连胜 <span id="mathStreak">0</span> 题</span>
+                <span class="stat-chip done">✅ 今日答对 <span id="mathSolved">0</span> 题</span>
+            </div>
+
+            <div class="quiz-box sky">
+                <div class="quiz-title" id="mathPrompt">数一数，一共有几个？</div>
+                <button id="mathReadBtn" class="big-action-btn candy-btn" type="button" style="min-height:40px; padding:6px 18px; font-size:14px;">🔊 读题</button>
+                <div id="mathVisual" class="math-visual"></div>
+                <div id="mathEquation" class="math-equation">?</div>
+            </div>
+
+            <div id="mathOptions" class="quiz-options-grid"></div>
+        </section>
+
+        <!-- ==================== 模块 3：英语启蒙 (26字母 + 60词 + 4模式) ==================== -->
+        <section id="panel-english" class="module-panel hidden">
+            <div class="segmented seg-mint" id="engModeTabs">
+                <button class="seg-btn candy-btn active" data-eng-mode="abc" type="button">🔡 26字母</button>
+                <button class="seg-btn candy-btn" data-eng-mode="words" type="button">🃏 单词卡</button>
+                <button class="seg-btn candy-btn" data-eng-mode="listen" type="button">🎧 听音选图</button>
+                <button class="seg-btn candy-btn" data-eng-mode="spell" type="button">🔠 首字母拼词</button>
+            </div>
+
+            <!-- 6大英语分类滑动条（单词卡/听音/拼词共用） -->
+            <div class="scroll-row hidden" id="engFilterRow">
+                <button class="pill-btn candy-btn active" data-ecat="all" type="button">All(60)</button>
+                <button class="pill-btn candy-btn" data-ecat="food" type="button">🍎 Food</button>
+                <button class="pill-btn candy-btn" data-ecat="animal" type="button">🦁 Animals</button>
+                <button class="pill-btn candy-btn" data-ecat="color" type="button">🎨 Colors</button>
+                <button class="pill-btn candy-btn" data-ecat="number" type="button">🔢 Numbers</button>
+                <button class="pill-btn candy-btn" data-ecat="daily" type="button">🚗 Daily</button>
+                <button class="pill-btn candy-btn" data-ecat="nature" type="button">🌞 Nature &amp; Family</button>
+            </div>
+
+            <div id="engAbcView">
+                <p class="hint-text">👆 点击字母听纯正英文字母和例词发音！</p>
+                <div id="engAbcGrid" class="abc-grid"></div>
+            </div>
+
+            <div id="engWordsView" class="hidden">
+                <p class="hint-text">👆 点击单词卡跟读自然英文发音！</p>
+                <div id="engWordsGrid" class="cards-grid"></div>
+            </div>
+
+            <div id="engListenView" class="hidden">
+                <div class="quiz-box mint">
+                    <div class="quiz-title">听一听英文，找出对应的卡片吧！</div>
+                    <button id="engReplayBtn" class="big-action-btn candy-btn" type="button">🔊 Listen Again</button>
+                </div>
+                <div id="engListenOptions" class="quiz-options-grid"></div>
+            </div>
+
+            <div id="engSpellView" class="hidden">
+                <div class="quiz-box mint">
+                    <div class="quiz-title" style="font-size:16px;">听英文，选出正确的首字母拼出单词！</div>
+                    <div id="engSpellVisual" style="margin:6px 0;"></div>
+                    <div class="spell-word-display" id="engSpellWord">
+                        <span class="spell-blank">_</span><span>pple</span>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <button id="engSpellReplayBtn" class="big-action-btn candy-btn" type="button" style="min-height:40px; padding:6px 18px; font-size:14px;">🔊 听发音</button>
+                    </div>
+                </div>
+                <div id="engSpellOptions" class="quiz-options-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 模块 4：小小画板 (描红底图 + 12印章) ==================== -->
+        <section id="panel-drawing" class="module-panel hidden">
+            <!-- 描红底图快捷切换栏 -->
+            <div class="scroll-row" id="traceRow" style="margin-bottom:8px;">
+                <button class="pill-btn candy-btn active" data-trace="none" type="button">✏️ 空白画纸</button>
+                <button class="pill-btn candy-btn" data-trace="house" type="button">🏠 小房子</button>
+                <button class="pill-btn candy-btn" data-trace="sun" type="button">☀️ 小太阳</button>
+                <button class="pill-btn candy-btn" data-trace="flower" type="button">🌸 小花朵</button>
+                <button class="pill-btn candy-btn" data-trace="fish" type="button">🐟 小鱼</button>
+                <button class="pill-btn candy-btn" data-trace="rocket" type="button">🚀 小火箭</button>
+            </div>
+
+            <!-- 颜色与画笔粗细 -->
+            <div class="draw-bar">
+                <div id="colorPalette" class="palette-row"></div>
+                <div id="brushSizes" class="tools-row">
+                    <button class="size-dot-btn candy-btn" data-size="4" type="button" title="细"><span style="width:7px;height:7px;"></span></button>
+                    <button class="size-dot-btn candy-btn active" data-size="10" type="button" title="中"><span style="width:13px;height:13px;"></span></button>
+                    <button class="size-dot-btn candy-btn" data-size="20" type="button" title="粗"><span style="width:19px;height:19px;"></span></button>
+                </div>
+            </div>
+
+            <!-- 画笔、橡皮、撤销、清空、保存 -->
+            <div class="draw-bar warm">
+                <div class="tools-row" id="drawModeTools">
+                    <button class="tool-chip candy-btn active" data-tool="brush" type="button">🖌️ 画笔</button>
+                    <button class="tool-chip candy-btn" data-tool="eraser" type="button">🧼 橡皮</button>
+                </div>
+                <div class="tools-row">
+                    <button id="undoBtn" class="tool-chip candy-btn" type="button">↩️ 撤销</button>
+                    <button id="clearBtn" class="tool-chip danger candy-btn" type="button">🗑️ 清空</button>
+                    <button id="saveBtn" class="tool-chip success candy-btn" type="button">💾 保存</button>
+                </div>
+            </div>
+
+            <!-- 12种趣味印章横向条 -->
+            <div class="scroll-row" id="stampRow" style="margin-bottom:8px;"></div>
+
+            <div id="canvasWrap" class="canvas-wrap">
+                <canvas id="guideCanvas"></canvas>
+                <canvas id="drawingCanvas"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部鼓励气泡 Toast -->
+    <div id="toastBubble" class="toast-bubble">你好呀，小朋友！</div>
+
+    <!-- 声音小管家弹窗 -->
+    <div id="voiceModal" class="modal-backdrop hidden">
+        <div class="modal-card animate-pop">
+            <div class="modal-header">
+                <h2 class="modal-title">🎵 声音小管家</h2>
+                <button id="closeVoiceModalBtn" class="modal-close candy-btn" type="button">✕</button>
+            </div>
+
+            <div style="text-align: center;">
+                <span id="voiceStatusPill" class="status-pill">当前使用：本地精选语音（零延迟离线）</span>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">语音引擎</span>
+                <div class="two-col-grid" id="engineSelector">
+                    <button class="choice-pill candy-btn active" data-engine="local" type="button" style="font-size:12px;line-height:1.3;">📱 本地精选语音<br><span style="font-size:11px;opacity:0.85;">推荐·零延迟离线</span></button>
+                    <button class="choice-pill candy-btn" data-engine="ai" type="button" style="font-size:12px;line-height:1.3;">✨ AI 自然人声<br><span style="font-size:11px;opacity:0.85;">需自定义 Key</span></button>
+                </div>
+            </div>
+
+            <div class="setting-group" id="localVoiceSection">
+                <span class="setting-label">本地设备人声（可保持自动精选）</span>
+                <select id="localZhSelect" class="voice-select" aria-label="中文语音选择">
+                    <option value="auto">🇨🇳 中文：自动精选最佳人声</option>
+                </select>
+                <select id="localEnSelect" class="voice-select" aria-label="英文语音选择">
+                    <option value="auto">🇺🇸 英文：自动精选最佳人声</option>
+                </select>
+            </div>
+
+            <div class="setting-group hidden" id="personaSection">
+                <span class="setting-label">选择 AI 声音角色</span>
+                <div class="persona-list" id="personaList">
+                    <button class="persona-btn candy-btn active" data-voice="Kore" data-emoji="🌸" type="button">
+                        <div class="persona-left">
+                            <span class="persona-emoji">🌸</span>
+                            <div>
+                                <div class="persona-name">温柔姐姐 (Kore)</div>
+                                <div class="persona-desc">甜美温柔，像讲绘本的大姐姐</div>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="persona-btn candy-btn" data-voice="Puck" data-emoji="🧸" type="button">
+                        <div class="persona-left">
+                            <span class="persona-emoji">🧸</span>
+                            <div>
+                                <div class="persona-name">活泼伙伴 (Puck)</div>
+                                <div class="persona-desc">元气满满，陪伴一起闯关</div>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="persona-btn candy-btn" data-voice="Aoede" data-emoji="🌟" type="button">
+                        <div class="persona-left">
+                            <span class="persona-emoji">🌟</span>
+                            <div>
+                                <div class="persona-name">亲切老师 (Aoede)</div>
+                                <div class="persona-desc">清晰自然，耐心启蒙引导</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">🔑 自定义 Gemini API Key（仅存本机）</span>
+                <div class="api-key-box">
+                    <div id="apiKeyStatusBadge" class="key-status-badge empty">🔒 未配置 Key（当前零网络请求、纯离线运行）</div>
+                    <div class="api-key-row">
+                        <input id="apiKeyInput" class="api-input" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴你的 Gemini API Key，如 AIza...">
+                        <button id="toggleApiKeyEyeBtn" class="eye-btn candy-btn" type="button" title="显示或隐藏 Key">👁️</button>
+                    </div>
+                    <div class="two-col-grid">
+                        <button id="saveApiKeyBtn" class="choice-pill candy-btn" type="button" style="min-height:38px;padding:6px;background:var(--mint);border-color:var(--mint-dark);color:#FFF;">保存</button>
+                        <button id="clearApiKeyBtn" class="choice-pill candy-btn" type="button" style="min-height:38px;padding:6px;background:var(--coral-light);border-color:var(--coral-border);color:var(--coral-dark);">清除</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">朗读语速</span>
+                <div class="two-col-grid" id="speedSelector">
+                    <button class="choice-pill candy-btn" data-speed="slow" type="button">🐢 慢速启蒙</button>
+                    <button class="choice-pill candy-btn active" data-speed="normal" type="button">🐇 标准自然</button>
+                </div>
+            </div>
+
+            <button id="testSoundBtn" class="test-sound-btn candy-btn" type="button">🔊 测试当前声音</button>
+            <button id="doneVoiceModalBtn" class="modal-done-btn candy-btn" type="button">选好啦，去玩吧！✨</button>
+        </div>
+    </div>
+
+    <!-- 清空画板确认弹窗 -->
+    <div id="clearModal" class="modal-backdrop hidden">
+        <div class="modal-card animate-pop" style="border-color: var(--coral-border); text-align: center;">
+            <div style="font-size: 46px; margin-bottom: 8px;">🎨</div>
+            <h2 class="modal-title" style="color: var(--coral-dark); margin-bottom: 6px;">要清空画板吗？</h2>
+            <p style="font-size: 14px; font-weight: 700; color: var(--text-muted); margin-bottom: 18px;">清空后就可以画一幅新画啦！</p>
+            <div class="two-col-grid">
+                <button id="cancelClearBtn" class="choice-pill candy-btn" type="button">再留一会儿</button>
+                <button id="confirmClearBtn" class="choice-pill candy-btn" type="button" style="background: var(--coral); border-color: var(--coral-dark); color: #FFF;">确认清空</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 连胜奖杯庆祝弹窗 -->
+    <div id="trophyModal" class="modal-backdrop hidden">
+        <div class="modal-card animate-pop" style="border-color: var(--amber); text-align: center;">
+            <div style="font-size: 62px; margin-bottom: 6px;">🏆</div>
+            <h2 class="modal-title" style="color: var(--amber-dark); margin-bottom: 6px;">小小数学冠军！</h2>
+            <p id="trophyText" style="font-size: 15px; font-weight: 800; color: var(--text-main); margin-bottom: 18px;">连续答对 5 题，额外奖励 2 颗小星星！</p>
+            <button id="closeTrophyBtn" class="modal-done-btn candy-btn" type="button" style="background: var(--amber); border-color: var(--amber-dark);">继续闯关 🚀</button>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        "use strict";
+
+        /* =====================================================================
+           1. 全局状态与海量题库数据
+           ===================================================================== */
+        const state = {
+            stars: 0,
+            soundEnabled: true,
+            voiceEngine: "local", // 默认 "local"（零网络请求、离线秒开）| "ai"
+            activeEngineLabel: "本地精选语音（零延迟离线）",
+            aiVoice: "Kore",
+            aiEmoji: "🌸",
+            speechSpeed: "normal", // "slow" | "normal"
+            localZhVoice: "auto",
+            localEnVoice: "auto",
+            customApiKey: "",
+            currentModule: "literacy",
+
+            // 趣味识字
+            litMode: "cards", // "cards" | "listen" | "picture"
+            litCategory: "all",
+            litOptionCount: 4,
+            litLearned: new Set(),
+            litListenQueue: [],
+            litListenTarget: null,
+            litStreak: 0,
+            litPicQueue: [],
+            litPicTarget: null,
+            litPicStreak: 0,
+
+            // 快乐数学
+            mathDiff: "easy", // "easy" | "medium" | "hard"
+            mathType: "count", // "count" | "add" | "sub" | "compare" | "pattern" | "mixed"
+            mathStreak: 0,
+            mathSolved: 0,
+            mathAnswer: null,
+            mathQuestionSpeech: "",
+            recentMathKeys: [],
+
+            // 英语启蒙
+            engMode: "abc", // "abc" | "words" | "listen" | "spell"
+            engCategory: "all",
+            engListenQueue: [],
+            engListenTarget: null,
+            engSpellQueue: [],
+            engSpellTarget: null,
+
+            // 小小画板
+            drawTool: "brush", // "brush" | "eraser" | "stamp"
+            drawColor: "#FF595E",
+            brushSize: 10,
+            currentStamp: "🌟",
+            traceTemplate: "none",
+            isDrawing: false,
+            drawHistory: []
+        };
+
+        // 64 张识字卡（6大分类）
+        const LITERACY_DATA = [
+            // 1. 水果美食 (12)
+            { word: "苹果", pinyin: "píng guǒ", emoji: "🍎", cat: "fruit", speech: "苹果，红红的苹果", tint: "bg-tint-rose" },
+            { word: "香蕉", pinyin: "xiāng jiāo", emoji: "🍌", cat: "fruit", speech: "香蕉，弯弯的香蕉", tint: "bg-tint-amber" },
+            { word: "西瓜", pinyin: "xī guā", emoji: "🍉", cat: "fruit", speech: "西瓜，甜甜的大西瓜", tint: "bg-tint-mint" },
+            { word: "草莓", pinyin: "cǎo méi", emoji: "🍓", cat: "fruit", speech: "草莓，酸酸甜甜的小草莓", tint: "bg-tint-rose" },
+            { word: "葡萄", pinyin: "pú táo", emoji: "🍇", cat: "fruit", speech: "葡萄，一串紫色的葡萄", tint: "bg-tint-purple" },
+            { word: "桃子", pinyin: "táo zi", emoji: "🍑", cat: "fruit", speech: "桃子，粉嫩的大桃子", tint: "bg-tint-rose" },
+            { word: "橙子", pinyin: "chéng zi", emoji: "🍊", cat: "fruit", speech: "橙子，圆滚滚的橙子", tint: "bg-tint-orange" },
+            { word: "梨子", pinyin: "lí zi", emoji: "🍐", cat: "fruit", speech: "梨子，清甜多汁的梨子", tint: "bg-tint-amber" },
+            { word: "米饭", pinyin: "mǐ fàn", emoji: "🍚", cat: "fruit", speech: "米饭，香喷喷的白米饭", tint: "bg-tint-sky" },
+            { word: "面包", pinyin: "miàn bāo", emoji: "🍞", cat: "fruit", speech: "面包，松软好吃的面包", tint: "bg-tint-amber" },
+            { word: "牛奶", pinyin: "niú nǎi", emoji: "🥛", cat: "fruit", speech: "牛奶，营养丰富的牛奶", tint: "bg-tint-sky" },
+            { word: "鸡蛋", pinyin: "jī dàn", emoji: "🥚", cat: "fruit", speech: "鸡蛋，圆圆的鸡蛋", tint: "bg-tint-orange" },
+
+            // 2. 可爱动物 (12)
+            { word: "小猫", pinyin: "xiǎo māo", emoji: "🐱", cat: "animal", speech: "小猫，喵喵叫的小猫", tint: "bg-tint-orange" },
+            { word: "小狗", pinyin: "xiǎo gǒu", emoji: "🐶", cat: "animal", speech: "小狗，汪汪叫的小狗", tint: "bg-tint-amber" },
+            { word: "兔子", pinyin: "tù zi", emoji: "🐰", cat: "animal", speech: "兔子，长耳朵的小兔子", tint: "bg-tint-rose" },
+            { word: "熊猫", pinyin: "xióng māo", emoji: "🐼", cat: "animal", speech: "熊猫，爱吃竹子的大熊猫", tint: "bg-tint-mint" },
+            { word: "老虎", pinyin: "lǎo hǔ", emoji: "🐯", cat: "animal", speech: "老虎，威风凛凛的大老虎", tint: "bg-tint-orange" },
+            { word: "大象", pinyin: "dà xiàng", emoji: "🐘", cat: "animal", speech: "大象，长鼻子的大象", tint: "bg-tint-sky" },
+            { word: "猴子", pinyin: "hóu zi", emoji: "🐵", cat: "animal", speech: "猴子，聪明活泼的小猴子", tint: "bg-tint-amber" },
+            { word: "小鸟", pinyin: "xiǎo niǎo", emoji: "🐦", cat: "animal", speech: "小鸟，叽叽喳喳的小鸟", tint: "bg-tint-sky" },
+            { word: "小鱼", pinyin: "xiǎo yú", emoji: "🐟", cat: "animal", speech: "小鱼，水里游来游去的小鱼", tint: "bg-tint-mint" },
+            { word: "乌龟", pinyin: "wū guī", emoji: "🐢", cat: "animal", speech: "乌龟，慢慢爬的小乌龟", tint: "bg-tint-mint" },
+            { word: "长颈鹿", pinyin: "cháng jǐng lù", emoji: "🦒", cat: "animal", speech: "长颈鹿，脖子长长的长颈鹿", tint: "bg-tint-amber" },
+            { word: "蝴蝶", pinyin: "hú dié", emoji: "🦋", cat: "animal", speech: "蝴蝶，翩翩起舞的蝴蝶", tint: "bg-tint-purple" },
+
+            // 3. 自然天气 (10)
+            { word: "太阳", pinyin: "tài yáng", emoji: "☀️", cat: "nature", speech: "太阳，暖洋洋的太阳", tint: "bg-tint-amber" },
+            { word: "月亮", pinyin: "yuè liàng", emoji: "🌙", cat: "nature", speech: "月亮，弯弯的月亮", tint: "bg-tint-purple" },
+            { word: "星星", pinyin: "xīng xīng", emoji: "⭐", cat: "nature", speech: "星星，一闪一闪的小星星", tint: "bg-tint-amber" },
+            { word: "白云", pinyin: "bái yún", emoji: "☁️", cat: "nature", speech: "白云，软绵绵的白云", tint: "bg-tint-sky" },
+            { word: "彩虹", pinyin: "cǎi hóng", emoji: "🌈", cat: "nature", speech: "彩虹，七彩的彩虹", tint: "bg-tint-sky" },
+            { word: "大树", pinyin: "dà shù", emoji: "🌳", cat: "nature", speech: "大树，绿油油的大树", tint: "bg-tint-mint" },
+            { word: "花朵", pinyin: "huā duǒ", emoji: "🌸", cat: "nature", speech: "花朵，香香的漂亮花朵", tint: "bg-tint-rose" },
+            { word: "小草", pinyin: "xiǎo cǎo", emoji: "🌱", cat: "nature", speech: "小草，嫩绿的小草", tint: "bg-tint-mint" },
+            { word: "下雨", pinyin: "xià yǔ", emoji: "🌧️", cat: "nature", speech: "下雨，哗啦啦的下雨", tint: "bg-tint-sky" },
+            { word: "下雪", pinyin: "xià xuě", emoji: "❄️", cat: "nature", speech: "下雪，白茫茫的下雪", tint: "bg-tint-sky" },
+
+            // 4. 交通日常 (10)
+            { word: "汽车", pinyin: "qì chē", emoji: "🚗", cat: "daily", speech: "汽车，滴滴答答的小汽车", tint: "bg-tint-rose" },
+            { word: "火车", pinyin: "huǒ chē", emoji: "🚂", cat: "daily", speech: "火车，呜呜开动的火车", tint: "bg-tint-orange" },
+            { word: "飞机", pinyin: "fēi jī", emoji: "✈️", cat: "daily", speech: "飞机，飞上蓝天的飞机", tint: "bg-tint-sky" },
+            { word: "轮船", pinyin: "lún chuán", emoji: "🚢", cat: "daily", speech: "轮船，大海上的大轮船", tint: "bg-tint-sky" },
+            { word: "自行车", pinyin: "zì xíng chē", emoji: "🚲", cat: "daily", speech: "自行车，铃铃响的自行车", tint: "bg-tint-mint" },
+            { word: "书包", pinyin: "shū bāo", emoji: "🎒", cat: "daily", speech: "书包，上学背的小书包", tint: "bg-tint-purple" },
+            { word: "铅笔", pinyin: "qiān bǐ", emoji: "✏️", cat: "daily", speech: "铅笔，写字画画的铅笔", tint: "bg-tint-amber" },
+            { word: "书本", pinyin: "shū běn", emoji: "📖", cat: "daily", speech: "书本，充满故事的书本", tint: "bg-tint-mint" },
+            { word: "时钟", pinyin: "shí zhōng", emoji: "⏰", cat: "daily", speech: "时钟，滴答滴答的时钟", tint: "bg-tint-rose" },
+            { word: "房子", pinyin: "fáng zi", emoji: "🏠", cat: "daily", speech: "房子，温暖的小房子", tint: "bg-tint-orange" },
+
+            // 5. 身体部位 (10)
+            { word: "眼睛", pinyin: "yǎn jing", emoji: "👀", cat: "body", speech: "眼睛，亮晶晶的眼睛", tint: "bg-tint-sky" },
+            { word: "耳朵", pinyin: "ěr duo", emoji: "👂", cat: "body", speech: "耳朵，听声音的小耳朵", tint: "bg-tint-orange" },
+            { word: "鼻子", pinyin: "bí zi", emoji: "👃", cat: "body", speech: "鼻子，闻花香的小鼻子", tint: "bg-tint-amber" },
+            { word: "嘴巴", pinyin: "zuǐ ba", emoji: "👄", cat: "body", speech: "嘴巴，爱唱歌的小嘴巴", tint: "bg-tint-rose" },
+            { word: "小手", pinyin: "xiǎo shǒu", emoji: "🖐️", cat: "body", speech: "小手，能干的小手", tint: "bg-tint-amber" },
+            { word: "小脚", pinyin: "xiǎo jiǎo", emoji: "🦶", cat: "body", speech: "小脚，爱跑步的小脚", tint: "bg-tint-orange" },
+            { word: "头发", pinyin: "tóu fa", emoji: "💇", cat: "body", speech: "头发，乌黑柔顺的头发", tint: "bg-tint-purple" },
+            { word: "眉毛", pinyin: "méi mao", emoji: "🤨", cat: "body", speech: "眉毛，弯弯的眉毛", tint: "bg-tint-sky" },
+            { word: "牙齿", pinyin: "yá chǐ", emoji: "🦷", cat: "body", speech: "牙齿，白白净净的牙齿", tint: "bg-tint-mint" },
+            { word: "笑脸", pinyin: "xiào liǎn", emoji: "😊", cat: "body", speech: "笑脸，开心甜甜的笑脸", tint: "bg-tint-amber" },
+
+            // 6. 常用反义词 (10)
+            { word: "大小", pinyin: "dà xiǎo", emoji: "🐘🐭", cat: "antonym", speech: "大小，大象大，老鼠小", tint: "bg-tint-sky" },
+            { word: "上下", pinyin: "shàng xià", emoji: "⬆️⬇️", cat: "antonym", speech: "上下，往上指，往下指", tint: "bg-tint-mint" },
+            { word: "多少", pinyin: "duō shǎo", emoji: "🍎🍏", cat: "antonym", speech: "多少，许多和很少", tint: "bg-tint-rose" },
+            { word: "前后", pinyin: "qián hòu", emoji: "➡️⬅️", cat: "antonym", speech: "前后，前面和后面", tint: "bg-tint-purple" },
+            { word: "高矮", pinyin: "gāo ǎi", emoji: "🦒🐥", cat: "antonym", speech: "高矮，长颈鹿高，小鸡矮", tint: "bg-tint-amber" },
+            { word: "快慢", pinyin: "kuài màn", emoji: "🐇🐢", cat: "antonym", speech: "快慢，兔子快，乌龟慢", tint: "bg-tint-mint" },
+            { word: "冷热", pinyin: "lěng rè", emoji: "❄️🔥", cat: "antonym", speech: "冷热，冰雪冷，火焰热", tint: "bg-tint-orange" },
+            { word: "开关", pinyin: "kāi guān", emoji: "🔓🔒", cat: "antonym", speech: "开关，打开和关上", tint: "bg-tint-sky" },
+            { word: "长短", pinyin: "cháng duǎn", emoji: "📏✏️", cat: "antonym", speech: "长短，长长的和短短的", tint: "bg-tint-purple" },
+            { word: "早晚", pinyin: "zǎo wǎn", emoji: "🌅🌙", cat: "antonym", speech: "早晚，早晨和晚上", tint: "bg-tint-amber" }
+        ];
+
+        // 26 英文字母
+        const ALPHABET_DATA = [
+            { l: "A", w: "Apple", e: "🍎" }, { l: "B", w: "Ball", e: "⚽" }, { l: "C", w: "Cat", e: "🐱" },
+            { l: "D", w: "Dog", e: "🐶" }, { l: "E", w: "Elephant", e: "🐘" }, { l: "F", w: "Fish", e: "🐟" },
+            { l: "G", w: "Grape", e: "🍇" }, { l: "H", w: "Hat", e: "🎩" }, { l: "I", w: "Ice Cream", e: "🍦" },
+            { l: "J", w: "Juice", e: "🧃" }, { l: "K", w: "Kite", e: "🪁" }, { l: "L", w: "Lion", e: "🦁" },
+            { l: "M", w: "Moon", e: "🌙" }, { l: "N", w: "Nose", e: "👃" }, { l: "O", w: "Orange", e: "🍊" },
+            { l: "P", w: "Panda", e: "🐼" }, { l: "Q", w: "Queen", e: "👑" }, { l: "R", w: "Rainbow", e: "🌈" },
+            { l: "S", w: "Sun", e: "☀️" }, { l: "T", w: "Tree", e: "🌳" }, { l: "U", w: "Umbrella", e: "☂️" },
+            { l: "V", w: "Violin", e: "🎻" }, { l: "W", w: "Whale", e: "🐳" }, { l: "X", w: "Xylophone", e: "🎹" },
+            { l: "Y", w: "Yo-yo", e: "🪀" }, { l: "Z", w: "Zebra", e: "🦓" }
+        ];
+
+        // 60 个英语分类单词（6大类 × 10）
+        const ENGLISH_WORDS = [
+            // 1. Food (10)
+            { en: "Apple", zh: "苹果", emoji: "🍎", cat: "food", tint: "bg-tint-rose" },
+            { en: "Banana", zh: "香蕉", emoji: "🍌", cat: "food", tint: "bg-tint-amber" },
+            { en: "Orange", zh: "橙子", emoji: "🍊", cat: "food", tint: "bg-tint-orange" },
+            { en: "Grape", zh: "葡萄", emoji: "🍇", cat: "food", tint: "bg-tint-purple" },
+            { en: "Watermelon", zh: "西瓜", emoji: "🍉", cat: "food", tint: "bg-tint-mint" },
+            { en: "Milk", zh: "牛奶", emoji: "🥛", cat: "food", tint: "bg-tint-sky" },
+            { en: "Cake", zh: "蛋糕", emoji: "🎂", cat: "food", tint: "bg-tint-rose" },
+            { en: "Egg", zh: "鸡蛋", emoji: "🥚", cat: "food", tint: "bg-tint-amber" },
+            { en: "Bread", zh: "面包", emoji: "🍞", cat: "food", tint: "bg-tint-orange" },
+            { en: "Ice Cream", zh: "冰淇淋", emoji: "🍦", cat: "food", tint: "bg-tint-rose" },
+
+            // 2. Animals (10)
+            { en: "Cat", zh: "小猫", emoji: "🐱", cat: "animal", tint: "bg-tint-orange" },
+            { en: "Dog", zh: "小狗", emoji: "🐶", cat: "animal", tint: "bg-tint-amber" },
+            { en: "Rabbit", zh: "兔子", emoji: "🐰", cat: "animal", tint: "bg-tint-rose" },
+            { en: "Panda", zh: "熊猫", emoji: "🐼", cat: "animal", tint: "bg-tint-mint" },
+            { en: "Tiger", zh: "老虎", emoji: "🐯", cat: "animal", tint: "bg-tint-orange" },
+            { en: "Lion", zh: "狮子", emoji: "🦁", cat: "animal", tint: "bg-tint-amber" },
+            { en: "Elephant", zh: "大象", emoji: "🐘", cat: "animal", tint: "bg-tint-sky" },
+            { en: "Monkey", zh: "猴子", emoji: "🐵", cat: "animal", tint: "bg-tint-amber" },
+            { en: "Bird", zh: "小鸟", emoji: "🐦", cat: "animal", tint: "bg-tint-sky" },
+            { en: "Fish", zh: "小鱼", emoji: "🐟", cat: "animal", tint: "bg-tint-mint" },
+
+            // 3. Colors (10)
+            { en: "Red", zh: "红色", hex: "#EF4444", cat: "color", tint: "bg-tint-rose" },
+            { en: "Blue", zh: "蓝色", hex: "#3B82F6", cat: "color", tint: "bg-tint-sky" },
+            { en: "Yellow", zh: "黄色", hex: "#FACC15", cat: "color", tint: "bg-tint-amber" },
+            { en: "Green", zh: "绿色", hex: "#22C55E", cat: "color", tint: "bg-tint-mint" },
+            { en: "Orange", zh: "橙色", hex: "#F97316", cat: "color", tint: "bg-tint-orange" },
+            { en: "Purple", zh: "紫色", hex: "#A855F7", cat: "color", tint: "bg-tint-purple" },
+            { en: "Pink", zh: "粉色", hex: "#EC4899", cat: "color", tint: "bg-tint-rose" },
+            { en: "Black", zh: "黑色", hex: "#1E293B", cat: "color", tint: "bg-tint-sky" },
+            { en: "White", zh: "白色", hex: "#FFFFFF", cat: "color", tint: "bg-tint-sky" },
+            { en: "Brown", zh: "棕色", hex: "#92400E", cat: "color", tint: "bg-tint-amber" },
+
+            // 4. Numbers (10)
+            { en: "One", zh: "一", num: 1, cat: "number", tint: "bg-tint-sky" },
+            { en: "Two", zh: "二", num: 2, cat: "number", tint: "bg-tint-mint" },
+            { en: "Three", zh: "三", num: 3, cat: "number", tint: "bg-tint-amber" },
+            { en: "Four", zh: "四", num: 4, cat: "number", tint: "bg-tint-rose" },
+            { en: "Five", zh: "五", num: 5, cat: "number", tint: "bg-tint-purple" },
+            { en: "Six", zh: "六", num: 6, cat: "number", tint: "bg-tint-orange" },
+            { en: "Seven", zh: "七", num: 7, cat: "number", tint: "bg-tint-sky" },
+            { en: "Eight", zh: "八", num: 8, cat: "number", tint: "bg-tint-mint" },
+            { en: "Nine", zh: "九", num: 9, cat: "number", tint: "bg-tint-amber" },
+            { en: "Ten", zh: "十", num: 10, cat: "number", tint: "bg-tint-rose" },
+
+            // 5. Daily (10)
+            { en: "Car", zh: "汽车", emoji: "🚗", cat: "daily", tint: "bg-tint-rose" },
+            { en: "Bus", zh: "公交车", emoji: "🚌", cat: "daily", tint: "bg-tint-amber" },
+            { en: "Train", zh: "火车", emoji: "🚂", cat: "daily", tint: "bg-tint-orange" },
+            { en: "Plane", zh: "飞机", emoji: "✈️", cat: "daily", tint: "bg-tint-sky" },
+            { en: "Boat", zh: "小船", emoji: "⛵", cat: "daily", tint: "bg-tint-sky" },
+            { en: "Book", zh: "书本", emoji: "📖", cat: "daily", tint: "bg-tint-mint" },
+            { en: "Pen", zh: "钢笔", emoji: "🖊️", cat: "daily", tint: "bg-tint-purple" },
+            { en: "Bag", zh: "书包", emoji: "🎒", cat: "daily", tint: "bg-tint-rose" },
+            { en: "Ball", zh: "球", emoji: "⚽", cat: "daily", tint: "bg-tint-mint" },
+            { en: "Clock", zh: "时钟", emoji: "⏰", cat: "daily", tint: "bg-tint-amber" },
+
+            // 6. Nature & Family (10)
+            { en: "Sun", zh: "太阳", emoji: "☀️", cat: "nature", tint: "bg-tint-amber" },
+            { en: "Moon", zh: "月亮", emoji: "🌙", cat: "nature", tint: "bg-tint-purple" },
+            { en: "Star", zh: "星星", emoji: "⭐", cat: "nature", tint: "bg-tint-amber" },
+            { en: "Cloud", zh: "白云", emoji: "☁️", cat: "nature", tint: "bg-tint-sky" },
+            { en: "Tree", zh: "大树", emoji: "🌳", cat: "nature", tint: "bg-tint-mint" },
+            { en: "Flower", zh: "花朵", emoji: "🌸", cat: "nature", tint: "bg-tint-rose" },
+            { en: "Mom", zh: "妈妈", emoji: "👩", cat: "nature", tint: "bg-tint-rose" },
+            { en: "Dad", zh: "爸爸", emoji: "👨", cat: "nature", tint: "bg-tint-sky" },
+            { en: "Boy", zh: "男孩", emoji: "👦", cat: "nature", tint: "bg-tint-mint" },
+            { en: "Girl", zh: "女孩", emoji: "👧", cat: "nature", tint: "bg-tint-purple" }
+        ];
+
+        const RAINBOW_COLORS = [
+            "#FF595E", "#FF924C", "#FFCA3A", "#8AC926",
+            "#1982C4", "#6A4C93", "#FF85A1", "#2B2D42"
+        ];
+
+        const STAMPS_LIST = ["🌟", "🌈", "❤️", "🌸", "☀️", "🦋", "🚀", "🚗", "🦕", "🐱", "👑", "🎈"];
+        const MATH_EMOJIS = ["🍎", "🍓", "🐻", "⭐", "🍌", "🎈", "🐥", "🧁", "🍊", "🦋"];
+
+        /* =====================================================================
+           2. 共享 Web Audio API 引擎（iOS 稳定解锁 + 柔和乐器音效 + AI 语音）
+           ===================================================================== */
+        let audioCtx = null;
+        let audioUnlocked = false;
+        let currentSpeechSource = null;
+        let currentFetchController = null;
+        let activeSpeakToken = 0;
+        let activeHighlightEl = null;
+        let currentUtteranceRef = null;
+        const ttsBufferCache = new Map();
+
+        function ensureAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) audioCtx = new AudioCtx();
+                }
+                if (audioCtx && audioCtx.state === "suspended") {
+                    audioCtx.resume().catch(function () {});
+                }
+            } catch (e) {}
+            return audioCtx;
+        }
+
+        function unlockAudioOnGesture() {
+            try {
+                const ctx = ensureAudioContext();
+                if (ctx && !audioUnlocked) {
+                    const buffer = ctx.createBuffer(1, 1, 22050);
+                    const source = ctx.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(ctx.destination);
+                    source.start(0);
+                    audioUnlocked = true;
+                }
+            } catch (e) {}
+        }
+
+        function playTone(freq, startOffset, duration, gainLevel, type) {
+            if (!state.soundEnabled) return;
+            try {
+                const ctx = ensureAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime + startOffset;
+
+                const osc = ctx.createOscillator();
+                const oscHarm = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const harmGain = ctx.createGain();
+
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, now);
+
+                oscHarm.type = "triangle";
+                oscHarm.frequency.setValueAtTime(
+                    type === "chime" ? freq * 2.0 : freq * 1.5,
+                    now
+                );
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(gainLevel, now + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                harmGain.gain.setValueAtTime(0.0001, now);
+                harmGain.gain.linearRampToValueAtTime(gainLevel * 0.22, now + 0.01);
+                harmGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.6);
+
+                osc.connect(gain);
+                oscHarm.connect(harmGain);
+                harmGain.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                oscHarm.start(now);
+                osc.stop(now + duration + 0.03);
+                oscHarm.stop(now + duration + 0.03);
+            } catch (e) {}
+        }
+
+        function playSound(kind) {
+            if (!state.soundEnabled) return;
+            unlockAudioOnGesture();
+            if (kind === "tap") {
+                playTone(587.33, 0, 0.11, 0.28, "marimba");
+            } else if (kind === "correct") {
+                [523.25, 587.33, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+                    playTone(f, i * 0.07, 0.36, 0.26, "harp");
+                });
+            } else if (kind === "wrong") {
+                playTone(260, 0, 0.15, 0.28, "wood");
+                playTone(215, 0.11, 0.2, 0.25, "wood");
+            } else if (kind === "star") {
+                [1046.5, 1318.51, 1567.98, 2093.0].forEach(function (f, i) {
+                    playTone(f, i * 0.055, 0.5, 0.22, "chime");
+                });
+            } else if (kind === "stamp") {
+                playTone(523.25, 0, 0.09, 0.26, "marimba");
+                playTone(783.99, 0.05, 0.13, 0.26, "marimba");
+            }
+        }
+
+        /* =====================================================================
+           3. Gemini AI 自然人声 (PCM -> AudioBuffer) + 系统语音无缝降级
+           ===================================================================== */
+        function stopCurrentSpeech() {
+            if (currentFetchController) {
+                try { currentFetchController.abort(); } catch (e) {}
+                currentFetchController = null;
+            }
+            if (currentSpeechSource) {
+                try { currentSpeechSource.stop(); } catch (e) {}
+                try { currentSpeechSource.disconnect(); } catch (e) {}
+                currentSpeechSource = null;
+            }
+            try {
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+            setSpeakingUI(false, null);
+        }
+
+        function setSpeakingUI(isSpeaking, targetEl) {
+            const pill = document.getElementById("speakingPill");
+            if (activeHighlightEl) {
+                activeHighlightEl.classList.remove("speaking-active");
+                activeHighlightEl = null;
+            }
+            if (isSpeaking) {
+                pill.classList.remove("hidden");
+                if (targetEl) {
+                    targetEl.classList.add("speaking-active");
+                    activeHighlightEl = targetEl;
+                }
+            } else {
+                pill.classList.add("hidden");
+            }
+        }
+
+        function updateVoiceStatusPill() {
+            const pill = document.getElementById("voiceStatusPill");
+            if (!pill) return;
+            if (!state.soundEnabled) {
+                pill.textContent = "当前状态：已静音";
+            } else if (state.voiceEngine === "local") {
+                pill.textContent = "当前使用：本地精选语音（零延迟离线）";
+            } else if (!state.customApiKey) {
+                pill.textContent = "未配置 Key，已自动使用本地语音";
+            } else {
+                pill.textContent = "当前使用：" + state.activeEngineLabel;
+            }
+        }
+
+        function updateApiKeyStatusUI() {
+            const badge = document.getElementById("apiKeyStatusBadge");
+            const input = document.getElementById("apiKeyInput");
+            if (!badge || !input) return;
+            if (state.customApiKey) {
+                badge.className = "key-status-badge saved";
+                badge.textContent = "✅ 已保存在本机浏览器（不上传任何服务器）";
+                input.value = state.customApiKey;
+            } else {
+                badge.className = "key-status-badge empty";
+                badge.textContent = "🔒 未配置 Key（当前零网络请求、纯离线运行）";
+                input.value = "";
+            }
+        }
+
+        function syncVoiceModalUI() {
+            document.querySelectorAll("#engineSelector .choice-pill").forEach(function (b) {
+                b.classList.toggle("active", b.dataset.engine === state.voiceEngine);
+            });
+            document.getElementById("localVoiceSection").classList.toggle("hidden", state.voiceEngine !== "local");
+            document.getElementById("personaSection").classList.toggle("hidden", state.voiceEngine !== "ai");
+            document.querySelectorAll("#personaList .persona-btn").forEach(function (b) {
+                b.classList.toggle("active", b.dataset.voice === state.aiVoice);
+            });
+            document.querySelectorAll("#speedSelector .choice-pill").forEach(function (b) {
+                b.classList.toggle("active", b.dataset.speed === state.speechSpeed);
+            });
+            const zhSel = document.getElementById("localZhSelect");
+            const enSel = document.getElementById("localEnSelect");
+            if (zhSel) zhSel.value = state.localZhVoice;
+            if (enSel) enSel.value = state.localEnVoice;
+            document.getElementById("voiceSettingsBtn").textContent = state.aiEmoji;
+            updateApiKeyStatusUI();
+            updateVoiceStatusPill();
+        }
+
+        function saveVoicePrefs() {
+            try {
+                window.localStorage.setItem("wonderland_voice_prefs", JSON.stringify({
+                    voiceEngine: state.voiceEngine,
+                    aiVoice: state.aiVoice,
+                    aiEmoji: state.aiEmoji,
+                    speechSpeed: state.speechSpeed,
+                    localZhVoice: state.localZhVoice,
+                    localEnVoice: state.localEnVoice
+                }));
+            } catch (e) {}
+        }
+
+        function decodePcmBase64ToAudioBuffer(base64, sampleRate) {
+            const ctx = ensureAudioContext();
+            if (!ctx) throw new Error("No AudioContext");
+            const binaryStr = window.atob(base64);
+            const byteLen = binaryStr.length;
+            const bytes = new Uint8Array(byteLen);
+            for (let i = 0; i < byteLen; i++) {
+                bytes[i] = binaryStr.charCodeAt(i);
+            }
+            const view = new DataView(bytes.buffer);
+            const sampleCount = Math.floor(byteLen / 2);
+            const float32 = new Float32Array(sampleCount);
+            for (let i = 0; i < sampleCount; i++) {
+                float32[i] = view.getInt16(i * 2, true) / 32768.0;
+            }
+            const audioBuffer = ctx.createBuffer(1, sampleCount, sampleRate || 24000);
+            audioBuffer.copyToChannel(float32, 0);
+            return audioBuffer;
+        }
+
+        async function fetchGeminiAudioBuffer(text, lang, voiceName, speed, apiKey) {
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + encodeURIComponent(apiKey);
+
+            const prompt = lang === "en-US"
+                ? ("Speak " + (speed === "slow" ? "slowly and clearly" : "naturally and warmly") + " in a friendly kindergarten teacher voice for a child: \"" + text + "\"")
+                : ("请用温柔、甜美、亲切的幼儿绘本老师语气，" + (speed === "slow" ? "语速稍慢、字字清晰" : "语速自然亲切") + "地朗读：“" + text + "”");
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: {
+                                voiceName: voiceName || "Kore"
+                            }
+                        }
+                    }
+                }
+            };
+
+            const controller = new AbortController();
+            currentFetchController = controller;
+            const timeoutId = setTimeout(function () {
+                try { controller.abort(); } catch (e) {}
+            }, 4500);
+
+            try {
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                if (!res.ok) throw new Error("TTS HTTP " + res.status);
+
+                const data = await res.json();
+                const parts = data && data.candidates && data.candidates[0] &&
+                    data.candidates[0].content && data.candidates[0].content.parts;
+                const audioPart = parts && parts.find(function (p) {
+                    return p && p.inlineData && p.inlineData.data;
+                });
+                if (!audioPart) throw new Error("No audio data");
+
+                const mime = audioPart.inlineData.mimeType || "";
+                const rateMatch = mime.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                return decodePcmBase64ToAudioBuffer(audioPart.inlineData.data, sampleRate);
+            } finally {
+                clearTimeout(timeoutId);
+                if (currentFetchController === controller) {
+                    currentFetchController = null;
+                }
+            }
+        }
+
+        function playAudioBuffer(audioBuffer, targetEl, token) {
+            try {
+                const ctx = ensureAudioContext();
+                if (!ctx || !audioBuffer) {
+                    setSpeakingUI(false, null);
+                    return;
+                }
+                const source = ctx.createBufferSource();
+                source.buffer = audioBuffer;
+                source.connect(ctx.destination);
+                currentSpeechSource = source;
+                setSpeakingUI(true, targetEl);
+
+                source.onended = function () {
+                    if (currentSpeechSource === source) {
+                        currentSpeechSource = null;
+                    }
+                    if (token === activeSpeakToken) {
+                        setSpeakingUI(false, null);
+                    }
+                };
+                source.start(0);
+            } catch (e) {
+                setSpeakingUI(false, null);
+            }
+        }
+
+        function scoreVoice(voice, isEn) {
+            const name = (voice.name || "").toLowerCase();
+            const lang = (voice.lang || "").toLowerCase();
+            let score = 0;
+            if (name.indexOf("enhanced") !== -1 || name.indexOf("premium") !== -1 || name.indexOf("natural") !== -1) score += 40;
+            if (isEn) {
+                if (lang === "en-us") score += 15;
+                if (name.indexOf("samantha") !== -1 || name.indexOf("ava") !== -1 || name.indexOf("karen") !== -1 || name.indexOf("moira") !== -1) score += 30;
+                if (name.indexOf("aria") !== -1 || name.indexOf("jenny") !== -1 || name.indexOf("google us english") !== -1) score += 28;
+            } else {
+                if (lang === "zh-cn" || lang === "zh_cn") score += 15;
+                if (name.indexOf("tingting") !== -1 || name.indexOf("ting-ting") !== -1 || name.indexOf("meijia") !== -1 || name.indexOf("sinji") !== -1 || name.indexOf("yu-shu") !== -1) score += 30;
+                if (name.indexOf("xiaoxiao") !== -1 || name.indexOf("yunxi") !== -1 || name.indexOf("google 普通话") !== -1) score += 28;
+            }
+            if (voice.localService) score += 5;
+            return score;
+        }
+
+        function pickBestSystemVoice(lang) {
+            try {
+                if (!("speechSynthesis" in window)) return null;
+                const voices = window.speechSynthesis.getVoices() || [];
+                const isEn = lang.indexOf("en") === 0;
+                const manualName = isEn ? state.localEnVoice : state.localZhVoice;
+                if (manualName && manualName !== "auto") {
+                    const exact = voices.find(function (v) { return v.name === manualName; });
+                    if (exact) return exact;
+                }
+                const filtered = voices.filter(function (v) {
+                    const l = (v.lang || "").toLowerCase();
+                    return isEn ? l.indexOf("en") === 0 : l.indexOf("zh") === 0;
+                });
+                if (filtered.length === 0) return null;
+                filtered.sort(function (a, b) {
+                    return scoreVoice(b, isEn) - scoreVoice(a, isEn);
+                });
+                return filtered[0];
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function populateLocalVoiceSelects() {
+            try {
+                if (!("speechSynthesis" in window)) return;
+                const voices = window.speechSynthesis.getVoices() || [];
+                if (voices.length === 0) return;
+
+                const zhSel = document.getElementById("localZhSelect");
+                const enSel = document.getElementById("localEnSelect");
+                if (!zhSel || !enSel) return;
+
+                const zhList = voices.filter(function (v) { return (v.lang || "").toLowerCase().indexOf("zh") === 0; });
+                const enList = voices.filter(function (v) { return (v.lang || "").toLowerCase().indexOf("en") === 0; });
+
+                zhSel.innerHTML = '<option value="auto">🇨🇳 中文：自动精选最佳人声</option>' +
+                    zhList.map(function (v) {
+                        return '<option value="' + v.name.replace(/"/g, "&quot;") + '">🇨🇳 ' + v.name + " (" + v.lang + ")</option>";
+                    }).join("");
+                enSel.innerHTML = '<option value="auto">🇺🇸 英文：自动精选最佳人声</option>' +
+                    enList.map(function (v) {
+                        return '<option value="' + v.name.replace(/"/g, "&quot;") + '">🇺🇸 ' + v.name + " (" + v.lang + ")</option>";
+                    }).join("");
+
+                zhSel.value = state.localZhVoice;
+                enSel.value = state.localEnVoice;
+            } catch (e) {}
+        }
+
+        function speakWithSystemVoice(text, lang, targetEl, token) {
+            try {
+                if (!("speechSynthesis" in window)) {
+                    setSpeakingUI(false, null);
+                    return;
+                }
+                const utter = new SpeechSynthesisUtterance(text);
+                currentUtteranceRef = utter;
+                utter.lang = lang;
+                utter.volume = 1.0;
+                utter.rate = state.speechSpeed === "slow" ? 0.78 : 0.95;
+                utter.pitch = 1.04;
+                const voice = pickBestSystemVoice(lang);
+                if (voice) utter.voice = voice;
+
+                setSpeakingUI(true, targetEl);
+                utter.onend = function () {
+                    if (token === activeSpeakToken) setSpeakingUI(false, null);
+                };
+                utter.onerror = function () {
+                    if (token === activeSpeakToken) setSpeakingUI(false, null);
+                };
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                setSpeakingUI(false, null);
+            }
+        }
+
+        let missingKeyToastShown = false;
+
+        async function speakText(text, lang, targetEl) {
+            if (!state.soundEnabled || !text) return;
+            unlockAudioOnGesture();
+            stopCurrentSpeech();
+
+            activeSpeakToken += 1;
+            const myToken = activeSpeakToken;
+            const useLang = lang || "zh-CN";
+
+            // 默认本地精选语音：零网络请求，点击瞬间播放
+            if (state.voiceEngine === "local") {
+                state.activeEngineLabel = "本地精选语音（零延迟离线）";
+                updateVoiceStatusPill();
+                speakWithSystemVoice(text, useLang, targetEl, myToken);
+                return;
+            }
+
+            // AI 模式但未配置本机 Key：0ms 立即回退本地语音，不发任何网络请求
+            if (!state.customApiKey) {
+                state.activeEngineLabel = "本地精选语音（未配置 Key）";
+                updateVoiceStatusPill();
+                speakWithSystemVoice(text, useLang, targetEl, myToken);
+                if (!missingKeyToastShown) {
+                    missingKeyToastShown = true;
+                    showToast("🔑 尚未配置 Gemini Key，已使用本地语音（可点 🌸 配置）");
+                }
+                return;
+            }
+
+            const cacheKey = state.aiVoice + "|" + state.speechSpeed + "|" + useLang + "|" + text;
+            if (ttsBufferCache.has(cacheKey)) {
+                state.activeEngineLabel = "AI 自然人声";
+                updateVoiceStatusPill();
+                playAudioBuffer(ttsBufferCache.get(cacheKey), targetEl, myToken);
+                return;
+            }
+
+            setSpeakingUI(true, targetEl);
+            try {
+                const buffer = await fetchGeminiAudioBuffer(text, useLang, state.aiVoice, state.speechSpeed, state.customApiKey);
+                if (myToken !== activeSpeakToken) return;
+                ttsBufferCache.set(cacheKey, buffer);
+                state.activeEngineLabel = "AI 自然人声";
+                updateVoiceStatusPill();
+                playAudioBuffer(buffer, targetEl, myToken);
+            } catch (err) {
+                if (myToken !== activeSpeakToken) return;
+                state.activeEngineLabel = "本地精选语音（离线回退）";
+                updateVoiceStatusPill();
+                speakWithSystemVoice(text, useLang, targetEl, myToken);
+            }
+        }
+
+        /* =====================================================================
+           4. 工具函数、星星存储、Toast 与全屏彩带
+           ===================================================================== */
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function loadPersistedData() {
+            try {
+                const savedStars = window.localStorage.getItem("kids_wonderland_stars");
+                if (savedStars) {
+                    const n = parseInt(savedStars, 10);
+                    if (!isNaN(n) && n >= 0) state.stars = n;
+                }
+                const savedLearned = window.localStorage.getItem("kids_wonderland_learned");
+                if (savedLearned) {
+                    const arr = JSON.parse(savedLearned);
+                    if (Array.isArray(arr)) state.litLearned = new Set(arr);
+                }
+                const savedKey = window.localStorage.getItem("wonderland_gemini_api_key");
+                if (savedKey) state.customApiKey = savedKey.trim();
+
+                const savedPrefs = window.localStorage.getItem("wonderland_voice_prefs");
+                if (savedPrefs) {
+                    const p = JSON.parse(savedPrefs);
+                    if (p && typeof p === "object") {
+                        if (p.voiceEngine === "local" || p.voiceEngine === "ai") state.voiceEngine = p.voiceEngine;
+                        if (p.aiVoice) state.aiVoice = p.aiVoice;
+                        if (p.aiEmoji) state.aiEmoji = p.aiEmoji;
+                        if (p.speechSpeed === "slow" || p.speechSpeed === "normal") state.speechSpeed = p.speechSpeed;
+                        if (p.localZhVoice) state.localZhVoice = p.localZhVoice;
+                        if (p.localEnVoice) state.localEnVoice = p.localEnVoice;
+                    }
+                }
+            } catch (e) {}
+            document.getElementById("starCount").textContent = String(state.stars);
+            document.getElementById("litLearnedCount").textContent = String(state.litLearned.size);
+        }
+
+        function saveLearned() {
+            document.getElementById("litLearnedCount").textContent = String(state.litLearned.size);
+            try {
+                window.localStorage.setItem("kids_wonderland_learned", JSON.stringify(Array.from(state.litLearned)));
+            } catch (e) {}
+        }
+
+        function addStar(amount) {
+            state.stars += (amount || 1);
+            document.getElementById("starCount").textContent = String(state.stars);
+            try {
+                window.localStorage.setItem("kids_wonderland_stars", String(state.stars));
+            } catch (e) {}
+
+            const icon = document.getElementById("starIcon");
+            icon.classList.remove("animate-star");
+            void icon.offsetWidth;
+            icon.classList.add("animate-star");
+
+            setTimeout(function () { playSound("star"); }, 220);
+            launchConfetti();
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toastBubble");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.classList.remove("show");
+            }, 2500);
+        }
+
+        const confettiCanvas = document.getElementById("confettiCanvas");
+        const confettiCtx = confettiCanvas.getContext("2d");
+        let confettiParticles = [];
+        let confettiRaf = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti(count) {
+            const colors = ["#FF6B81", "#FBBF24", "#34D399", "#38BDF8", "#A78BFA", "#FF924C"];
+            const total = count || 40;
+            for (let i = 0; i < total; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+                    y: window.innerHeight * 0.4,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 1) * 13 - 3,
+                    size: Math.random() * 8 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    life: 1
+                });
+            }
+            if (!confettiRaf) animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = 0; i < confettiParticles.length; i++) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35;
+                p.rot += p.vRot;
+                p.life -= 0.016;
+
+                confettiCtx.save();
+                confettiCtx.globalAlpha = Math.max(0, p.life);
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rot * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                confettiCtx.restore();
+            }
+            confettiParticles = confettiParticles.filter(function (p) { return p.life > 0; });
+            if (confettiParticles.length > 0) {
+                confettiRaf = window.requestAnimationFrame(animateConfetti);
+            } else {
+                confettiRaf = null;
+            }
+        }
+
+        /* =====================================================================
+           5. 模块一：趣味识字（64词 + 3模式 + 不重复队列）
+           ===================================================================== */
+        function getLitPool() {
+            return state.litCategory === "all"
+                ? LITERACY_DATA
+                : LITERACY_DATA.filter(function (item) { return item.cat === state.litCategory; });
+        }
+
+        function renderLiteracyCards() {
+            const grid = document.getElementById("litCardsGrid");
+            const list = getLitPool();
+            grid.innerHTML = list.map(function (item) {
+                const learned = state.litLearned.has(item.word);
+                return (
+                    '<button type="button" class="study-card candy-btn ' + item.tint + '" data-word="' + item.word + '" data-speech="' + item.speech + '">' +
+                        (learned ? '<span class="learned-badge">✓</span>' : "") +
+                        '<div class="card-emoji">' + item.emoji + "</div>" +
+                        '<div class="card-sub">' + item.pinyin + "</div>" +
+                        '<div class="card-title">' + item.word + "</div>" +
+                    "</button>"
+                );
+            }).join("");
+        }
+
+        function setLiteracyMode(mode) {
+            state.litMode = mode;
+            document.querySelectorAll("#litModeTabs .seg-btn").forEach(function (btn) {
+                btn.classList.toggle("active", btn.dataset.litMode === mode);
+            });
+            document.getElementById("litCardsView").classList.toggle("hidden", mode !== "cards");
+            document.getElementById("litListenView").classList.toggle("hidden", mode !== "listen");
+            document.getElementById("litPictureView").classList.toggle("hidden", mode !== "picture");
+
+            if (mode === "cards") {
+                renderLiteracyCards();
+            } else if (mode === "listen") {
+                state.litListenQueue = [];
+                nextLitListenQuiz();
+            } else if (mode === "picture") {
+                state.litPicQueue = [];
+                nextLitPictureQuiz();
+            }
+        }
+
+        function nextLitListenQuiz() {
+            const pool = getLitPool();
+            if (state.litListenQueue.length === 0) {
+                state.litListenQueue = shuffle(pool);
+            }
+            const target = state.litListenQueue.pop();
+            state.litListenTarget = target;
+
+            const distractors = shuffle(pool.filter(function (x) { return x.word !== target.word; }))
+                .slice(0, state.litOptionCount - 1);
+            const options = shuffle([target].concat(distractors));
+
+            const container = document.getElementById("litListenOptions");
+            container.className = state.litOptionCount === 6 ? "quiz-options-grid cols-3" : "quiz-options-grid";
+            container.innerHTML = options.map(function (opt) {
+                return (
+                    '<button type="button" class="quiz-option-btn candy-btn" data-word="' + opt.word + '">' +
+                        '<span style="font-size:' + (state.litOptionCount === 6 ? "30px" : "38px") + ';line-height:1.1;">' + opt.emoji + "</span>" +
+                        '<span style="font-size:12px;font-weight:800;color:#767694;">' + opt.pinyin + "</span>" +
+                        '<span style="font-size:' + (state.litOptionCount === 6 ? "20px" : "24px") + ';font-weight:900;">' + opt.word + "</span>" +
+                    "</button>"
+                );
+            }).join("");
+
+            setTimeout(function () {
+                speakText("请找出：" + target.word, "zh-CN");
+            }, 220);
+        }
+
+        function nextLitPictureQuiz() {
+            const pool = getLitPool();
+            if (state.litPicQueue.length === 0) {
+                state.litPicQueue = shuffle(pool);
+            }
+            const target = state.litPicQueue.pop();
+            state.litPicTarget = target;
+
+            const distractors = shuffle(pool.filter(function (x) { return x.word !== target.word; })).slice(0, 3);
+            const options = shuffle([target].concat(distractors));
+
+            document.getElementById("litPictureHintBtn").textContent = target.emoji;
+            document.getElementById("litPictureOptions").innerHTML = options.map(function (opt) {
+                return (
+                    '<button type="button" class="quiz-option-btn candy-btn" data-word="' + opt.word + '">' +
+                        '<span style="font-size:13px;font-weight:800;color:#767694;">' + opt.pinyin + "</span>" +
+                        '<span style="font-size:26px;font-weight:900;">' + opt.word + "</span>" +
+                    "</button>"
+                );
+            }).join("");
+        }
+
+        /* =====================================================================
+           6. 模块二：快乐数学（3难度 × 6题型 + 近期15题去重 + 连胜奖杯）
+           ===================================================================== */
+        function buildMathQuestion(type, diff) {
+            const emoji = MATH_EMOJIS[randInt(0, MATH_EMOJIS.length - 1)];
+
+            if (type === "count") {
+                const max = diff === "easy" ? 10 : (diff === "medium" ? 16 : 20);
+                const min = diff === "easy" ? 1 : (diff === "medium" ? 6 : 10);
+                const ans = randInt(min, max);
+                let html = '<div class="math-count-grid">';
+                for (let i = 0; i < ans; i++) html += '<span class="math-emoji">' + emoji + "</span>";
+                html += "</div>";
+                return {
+                    key: "count:" + ans + ":" + emoji,
+                    prompt: "数一数，一共有几个？",
+                    speech: "数一数，一共有几个呢？",
+                    visualHtml: html,
+                    equation: "?",
+                    answer: ans,
+                    optionType: "number",
+                    rangeMax: max + 2
+                };
+            }
+
+            if (type === "add") {
+                let a, b;
+                if (diff === "easy") {
+                    a = randInt(1, 5);
+                    b = randInt(1, 10 - a);
+                } else if (diff === "medium") {
+                    a = randInt(4, 12);
+                    b = randInt(3, 20 - a);
+                } else {
+                    a = randInt(11, 32);
+                    b = randInt(6, 50 - a);
+                }
+                const ans = a + b;
+                let visualHtml = "";
+                if (diff === "easy") {
+                    let g1 = '<div class="math-group">';
+                    for (let i = 0; i < a; i++) g1 += '<span class="math-emoji">' + emoji + "</span>";
+                    g1 += "</div>";
+                    let g2 = '<div class="math-group group-b">';
+                    for (let j = 0; j < b; j++) g2 += '<span class="math-emoji">' + emoji + "</span>";
+                    g2 += "</div>";
+                    visualHtml = g1 + '<span style="font-size:28px;font-weight:900;color:#0284C7;">+</span>' + g2;
+                }
+                return {
+                    key: "add:" + a + "+" + b,
+                    prompt: "算一算，合起来是几？",
+                    speech: a + " 加 " + b + " 等于几呢？",
+                    visualHtml: visualHtml,
+                    equation: a + " + " + b + " = ?",
+                    answer: ans,
+                    optionType: "number",
+                    rangeMax: diff === "easy" ? 10 : (diff === "medium" ? 20 : 50)
+                };
+            }
+
+            if (type === "sub") {
+                let a, b;
+                if (diff === "easy") {
+                    a = randInt(3, 10);
+                    b = randInt(1, a - 1);
+                } else if (diff === "medium") {
+                    a = randInt(11, 20);
+                    b = randInt(2, a - 1);
+                } else {
+                    a = randInt(20, 50);
+                    b = randInt(5, a - 2);
+                }
+                const ans = a - b;
+                let visualHtml = "";
+                if (diff === "easy") {
+                    let html = '<div class="math-count-grid">';
+                    for (let i = 0; i < a; i++) {
+                        html += '<span class="' + (i >= ans ? "math-emoji crossed" : "math-emoji") + '">' + emoji + "</span>";
+                    }
+                    html += "</div>";
+                    visualHtml = html;
+                }
+                return {
+                    key: "sub:" + a + "-" + b,
+                    prompt: "算一算，拿走 " + b + " 个还剩几个？",
+                    speech: a + " 减 " + b + " 等于几呢？",
+                    visualHtml: visualHtml,
+                    equation: a + " - " + b + " = ?",
+                    answer: ans,
+                    optionType: "number",
+                    rangeMax: diff === "easy" ? 10 : (diff === "medium" ? 20 : 50)
+                };
+            }
+
+            if (type === "compare") {
+                let leftVal, rightVal, leftText, rightText, speech;
+                if (diff === "easy") {
+                    leftVal = randInt(1, 10);
+                    rightVal = randInt(1, 10);
+                    leftText = String(leftVal);
+                    rightText = String(rightVal);
+                    speech = "比一比，" + leftVal + " 和 " + rightVal + " 谁大谁小？";
+                } else if (diff === "medium") {
+                    const a = randInt(3, 10), b = randInt(2, 9);
+                    leftVal = a + b;
+                    rightVal = Math.random() < 0.25 ? leftVal : Math.max(1, leftVal + randInt(-3, 3));
+                    leftText = a + " + " + b;
+                    rightText = String(rightVal);
+                    speech = "比一比，" + a + " 加 " + b + " 和 " + rightVal + " 谁大谁小？";
+                } else {
+                    const a = randInt(12, 30), b = randInt(4, 15);
+                    leftVal = a + b;
+                    rightVal = Math.random() < 0.25 ? leftVal : Math.max(1, leftVal + randInt(-5, 5));
+                    leftText = a + " + " + b;
+                    rightText = String(rightVal);
+                    speech = "比一比，" + a + " 加 " + b + " 和 " + rightVal + " 谁大谁小？";
+                }
+                const ans = leftVal > rightVal ? ">" : (leftVal < rightVal ? "<" : "=");
+                return {
+                    key: "cmp:" + leftText + ":" + rightText,
+                    prompt: "比一比，圆圈里填哪个符号？",
+                    speech: speech,
+                    visualHtml: "",
+                    equation: leftText + " ○ " + rightText,
+                    answer: ans,
+                    optionType: "compare"
+                };
+            }
+
+            if (type === "pattern") {
+                const templates = diff === "easy"
+                    ? [
+                        { start: randInt(1, 5), step: 1 },
+                        { start: randInt(1, 3) * 2, step: 2 },
+                        { start: randInt(6, 10), step: -1 }
+                    ]
+                    : (diff === "medium"
+                        ? [
+                            { start: randInt(1, 6), step: 2 },
+                            { start: randInt(1, 4) * 5, step: 5 },
+                            { start: randInt(12, 20), step: -2 },
+                            { start: randInt(1, 5), step: 3 }
+                        ]
+                        : [
+                            { start: randInt(5, 15), step: 5 },
+                            { start: randInt(20, 40), step: -3 },
+                            { start: randInt(2, 10), step: 4 },
+                            { start: randInt(30, 50), step: -5 }
+                        ]);
+                const tpl = templates[randInt(0, templates.length - 1)];
+                const seq = [tpl.start, tpl.start + tpl.step, tpl.start + tpl.step * 2];
+                const ans = tpl.start + tpl.step * 3;
+                return {
+                    key: "pat:" + seq.join(",") + ":" + ans,
+                    prompt: "找规律，下一个数字是几？",
+                    speech: "找规律，" + seq.join("，") + "，下一个数字是几呢？",
+                    visualHtml: "",
+                    equation: seq.join(" , ") + " , ?",
+                    answer: ans,
+                    optionType: "number",
+                    rangeMax: Math.max(ans + 6, 15)
+                };
+            }
+
+            // 括号填空（用于综合闯关）
+            const maxSum = diff === "easy" ? 10 : (diff === "medium" ? 20 : 40);
+            const a = randInt(1, Math.floor(maxSum / 2));
+            const ans = randInt(1, maxSum - a);
+            const sum = a + ans;
+            return {
+                key: "blank:" + a + "+" + ans,
+                prompt: "想一想，括号里应该填几？",
+                speech: a + " 加几等于 " + sum + " 呢？",
+                visualHtml: "",
+                equation: a + " + ( ? ) = " + sum,
+                answer: ans,
+                optionType: "number",
+                rangeMax: maxSum
+            };
+        }
+
+        function generateMathQuestion() {
+            const mixedPool = ["add", "sub", "blank", "compare", "pattern"];
+            let q = null;
+            for (let attempt = 0; attempt < 15; attempt++) {
+                const chosenType = state.mathType === "mixed"
+                    ? mixedPool[randInt(0, mixedPool.length - 1)]
+                    : state.mathType;
+                const candidate = buildMathQuestion(chosenType, state.mathDiff);
+                if (state.recentMathKeys.indexOf(candidate.key) === -1) {
+                    q = candidate;
+                    break;
+                }
+                q = candidate;
+            }
+
+            state.recentMathKeys.push(q.key);
+            if (state.recentMathKeys.length > 15) state.recentMathKeys.shift();
+
+            state.mathAnswer = q.answer;
+            state.mathQuestionSpeech = q.speech;
+
+            document.getElementById("mathPrompt").textContent = q.prompt;
+            document.getElementById("mathVisual").innerHTML = q.visualHtml;
+            document.getElementById("mathEquation").textContent = q.equation;
+
+            const optContainer = document.getElementById("mathOptions");
+            if (q.optionType === "compare") {
+                optContainer.className = "quiz-options-grid cols-3";
+                const syms = [
+                    { v: ">", cls: "ans-c0" },
+                    { v: "=", cls: "ans-c1" },
+                    { v: "<", cls: "ans-c3" }
+                ];
+                optContainer.innerHTML = syms.map(function (s) {
+                    return '<button type="button" class="math-ans-btn candy-btn ' + s.cls + '" data-ans="' + s.v + '">' + s.v + "</button>";
+                }).join("");
+            } else {
+                optContainer.className = "quiz-options-grid";
+                const set = new Set([q.answer]);
+                let guard = 0;
+                while (set.size < 4 && guard < 60) {
+                    guard++;
+                    const delta = randInt(-4, 4);
+                    const w = q.answer + delta;
+                    if (w >= 0 && w <= Math.max(q.rangeMax || 10, q.answer + 5)) set.add(w);
+                }
+                while (set.size < 4) set.add(randInt(1, 20));
+                const opts = shuffle(Array.from(set));
+                optContainer.innerHTML = opts.map(function (num, idx) {
+                    return '<button type="button" class="math-ans-btn candy-btn ans-c' + idx + '" data-ans="' + num + '">' + num + "</button>";
+                }).join("");
+            }
+        }
+
+        /* =====================================================================
+           7. 模块三：英语启蒙（26字母 + 60词 + 听音选图 + 首字母拼词）
+           ===================================================================== */
+        function getEngPool() {
+            return state.engCategory === "all"
+                ? ENGLISH_WORDS
+                : ENGLISH_WORDS.filter(function (item) { return item.cat === state.engCategory; });
+        }
+
+        function renderEngVisualHtml(item, large) {
+            if (item.hex) {
+                const sz = large ? "62px" : "44px";
+                return '<div class="color-swatch" style="width:' + sz + ";height:" + sz + ";background:" + item.hex + ';"></div>';
+            }
+            if (item.num) {
+                const dots = "●".repeat(item.num);
+                return (
+                    '<div class="number-visual">' +
+                        '<div class="number-big" style="font-size:' + (large ? "46px" : "34px") + ';">' + item.num + "</div>" +
+                        '<div class="number-dots">' + dots + "</div>" +
+                    "</div>"
+                );
+            }
+            return '<div class="card-emoji" style="font-size:' + (large ? "58px" : "42px") + ';">' + item.emoji + "</div>";
+        }
+
+        function renderEnglishAbc() {
+            const tints = ["bg-tint-rose", "bg-tint-amber", "bg-tint-mint", "bg-tint-sky", "bg-tint-purple"];
+            document.getElementById("engAbcGrid").innerHTML = ALPHABET_DATA.map(function (item, i) {
+                return (
+                    '<button type="button" class="abc-card candy-btn ' + tints[i % tints.length] + '" data-en="' + item.l + ", " + item.w + '">' +
+                        '<div class="abc-letter">' + item.l + " <small>" + item.l.toLowerCase() + "</small></div>" +
+                        '<div class="abc-emoji">' + item.e + "</div>" +
+                        '<div class="abc-word">' + item.w + "</div>" +
+                    "</button>"
+                );
+            }).join("");
+        }
+
+        function renderEnglishWords() {
+            const list = getEngPool();
+            document.getElementById("engWordsGrid").innerHTML = list.map(function (item) {
+                return (
+                    '<button type="button" class="study-card candy-btn ' + item.tint + '" data-en="' + item.en + '">' +
+                        renderEngVisualHtml(item, false) +
+                        '<div class="card-title" style="font-size:20px;">' + item.en + "</div>" +
+                        '<div class="card-sub">' + item.zh + "</div>" +
+                    "</button>"
+                );
+            }).join("");
+        }
+
+        function setEnglishMode(mode) {
+            state.engMode = mode;
+            document.querySelectorAll("#engModeTabs .seg-btn").forEach(function (btn) {
+                btn.classList.toggle("active", btn.dataset.engMode === mode);
+            });
+            document.getElementById("engFilterRow").classList.toggle("hidden", mode === "abc");
+            document.getElementById("engAbcView").classList.toggle("hidden", mode !== "abc");
+            document.getElementById("engWordsView").classList.toggle("hidden", mode !== "words");
+            document.getElementById("engListenView").classList.toggle("hidden", mode !== "listen");
+            document.getElementById("engSpellView").classList.toggle("hidden", mode !== "spell");
+
+            if (mode === "words") {
+                renderEnglishWords();
+            } else if (mode === "listen") {
+                state.engListenQueue = [];
+                nextEngListenQuiz();
+            } else if (mode === "spell") {
+                state.engSpellQueue = [];
+                nextEngSpellQuiz();
+            }
+        }
+
+        function nextEngListenQuiz() {
+            const pool = getEngPool();
+            if (state.engListenQueue.length === 0) state.engListenQueue = shuffle(pool);
+            const target = state.engListenQueue.pop();
+            state.engListenTarget = target;
+
+            const distractors = shuffle(pool.filter(function (x) { return x.en !== target.en; })).slice(0, 3);
+            const options = shuffle([target].concat(distractors));
+
+            document.getElementById("engListenOptions").innerHTML = options.map(function (opt) {
+                return (
+                    '<button type="button" class="quiz-option-btn candy-btn" data-en="' + opt.en + '">' +
+                        renderEngVisualHtml(opt, false) +
+                        '<span style="font-size:18px;font-weight:900;">' + opt.en + "</span>" +
+                        '<span style="font-size:12px;font-weight:700;color:#767694;">' + opt.zh + "</span>" +
+                    "</button>"
+                );
+            }).join("");
+
+            setTimeout(function () { speakText(target.en, "en-US"); }, 220);
+        }
+
+        function nextEngSpellQuiz() {
+            const pool = getEngPool();
+            if (state.engSpellQueue.length === 0) state.engSpellQueue = shuffle(pool);
+            const target = state.engSpellQueue.pop();
+            state.engSpellTarget = target;
+
+            const firstLetter = target.en.charAt(0).toUpperCase();
+            const restWord = target.en.slice(1);
+
+            document.getElementById("engSpellVisual").innerHTML =
+                '<div style="display:flex;justify-content:center;">' + renderEngVisualHtml(target, true) + "</div>" +
+                '<div style="font-size:13px;font-weight:800;color:#767694;margin-top:2px;">' + target.zh + "</div>";
+
+            document.getElementById("engSpellWord").innerHTML =
+                '<span class="spell-blank" id="spellBlankChar">_</span><span>' + restWord + "</span>";
+
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+            const letterSet = new Set([firstLetter]);
+            while (letterSet.size < 4) {
+                letterSet.add(letters[randInt(0, letters.length - 1)]);
+            }
+            const opts = shuffle(Array.from(letterSet));
+            document.getElementById("engSpellOptions").innerHTML = opts.map(function (ch, idx) {
+                return '<button type="button" class="spell-letter-btn candy-btn ans-c' + idx + '" data-letter="' + ch + '">' + ch + "</button>";
+            }).join("");
+
+            setTimeout(function () { speakText(target.en, "en-US"); }, 220);
+        }
+
+        /* =====================================================================
+           8. 模块四：小小画板（DPR 适配 + 描红底图 + 12印章 + 20步撤销）
+           ===================================================================== */
+        const guideCanvas = document.getElementById("guideCanvas");
+        const guideCtx = guideCanvas.getContext("2d");
+        const drawCanvas = document.getElementById("drawingCanvas");
+        const drawCtx = drawCanvas.getContext("2d");
+
+        function renderDrawingControls() {
+            document.getElementById("colorPalette").innerHTML = RAINBOW_COLORS.map(function (c, i) {
+                return '<button type="button" class="color-dot candy-btn' + (i === 0 ? " active" : "") + '" data-color="' + c + '" style="background:' + c + ';"></button>';
+            }).join("");
+
+            document.getElementById("stampRow").innerHTML = STAMPS_LIST.map(function (st) {
+                return '<button type="button" class="stamp-btn candy-btn" data-stamp="' + st + '">' + st + "</button>";
+            }).join("");
+        }
+
+        function drawTraceGuide() {
+            const w = guideCanvas.clientWidth;
+            const h = guideCanvas.clientHeight;
+            if (w <= 0 || h <= 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            guideCanvas.width = Math.floor(w * dpr);
+            guideCanvas.height = Math.floor(h * dpr);
+            guideCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            guideCtx.clearRect(0, 0, w, h);
+
+            if (state.traceTemplate === "none") return;
+
+            guideCtx.save();
+            guideCtx.strokeStyle = "#CBD5E1";
+            guideCtx.lineWidth = 3;
+            guideCtx.setLineDash([8, 8]);
+            guideCtx.lineCap = "round";
+            guideCtx.lineJoin = "round";
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const r = Math.min(w, h) * 0.28;
+
+            if (state.traceTemplate === "house") {
+                // 屋顶三角形
+                guideCtx.beginPath();
+                guideCtx.moveTo(cx, cy - r * 1.15);
+                guideCtx.lineTo(cx - r * 1.15, cy - r * 0.15);
+                guideCtx.lineTo(cx + r * 1.15, cy - r * 0.15);
+                guideCtx.closePath();
+                guideCtx.stroke();
+                // 房身矩形
+                guideCtx.strokeRect(cx - r * 0.85, cy - r * 0.15, r * 1.7, r * 1.2);
+                // 门与窗户
+                guideCtx.strokeRect(cx - r * 0.22, cy + r * 0.35, r * 0.44, r * 0.7);
+                guideCtx.strokeRect(cx - r * 0.65, cy + r * 0.05, r * 0.3, r * 0.3);
+                guideCtx.strokeRect(cx + r * 0.35, cy + r * 0.05, r * 0.3, r * 0.3);
+            } else if (state.traceTemplate === "sun") {
+                guideCtx.beginPath();
+                guideCtx.arc(cx, cy, r * 0.7, 0, Math.PI * 2);
+                guideCtx.stroke();
+                for (let i = 0; i < 12; i++) {
+                    const ang = (i * Math.PI * 2) / 12;
+                    guideCtx.beginPath();
+                    guideCtx.moveTo(cx + Math.cos(ang) * r * 0.88, cy + Math.sin(ang) * r * 0.88);
+                    guideCtx.lineTo(cx + Math.cos(ang) * r * 1.25, cy + Math.sin(ang) * r * 1.25);
+                    guideCtx.stroke();
+                }
+            } else if (state.traceTemplate === "flower") {
+                for (let i = 0; i < 6; i++) {
+                    const ang = (i * Math.PI * 2) / 6;
+                    guideCtx.beginPath();
+                    guideCtx.arc(cx + Math.cos(ang) * r * 0.55, cy - r * 0.25 + Math.sin(ang) * r * 0.55, r * 0.36, 0, Math.PI * 2);
+                    guideCtx.stroke();
+                }
+                guideCtx.beginPath();
+                guideCtx.arc(cx, cy - r * 0.25, r * 0.28, 0, Math.PI * 2);
+                guideCtx.stroke();
+                // 花茎
+                guideCtx.beginPath();
+                guideCtx.moveTo(cx, cy + r * 0.1);
+                guideCtx.lineTo(cx, cy + r * 1.2);
+                guideCtx.stroke();
+            } else if (state.traceTemplate === "fish") {
+                guideCtx.beginPath();
+                guideCtx.ellipse(cx - r * 0.1, cy, r * 0.95, r * 0.58, 0, 0, Math.PI * 2);
+                guideCtx.stroke();
+                // 鱼尾
+                guideCtx.beginPath();
+                guideCtx.moveTo(cx + r * 0.82, cy);
+                guideCtx.lineTo(cx + r * 1.32, cy - r * 0.45);
+                guideCtx.lineTo(cx + r * 1.32, cy + r * 0.45);
+                guideCtx.closePath();
+                guideCtx.stroke();
+                // 鱼眼
+                guideCtx.beginPath();
+                guideCtx.arc(cx - r * 0.55, cy - r * 0.12, r * 0.1, 0, Math.PI * 2);
+                guideCtx.stroke();
+            } else if (state.traceTemplate === "rocket") {
+                guideCtx.beginPath();
+                guideCtx.moveTo(cx, cy - r * 1.25);
+                guideCtx.quadraticCurveTo(cx + r * 0.65, cy - r * 0.4, cx + r * 0.5, cy + r * 0.75);
+                guideCtx.lineTo(cx - r * 0.5, cy + r * 0.75);
+                guideCtx.quadraticCurveTo(cx - r * 0.65, cy - r * 0.4, cx, cy - r * 1.25);
+                guideCtx.stroke();
+                // 舷窗
+                guideCtx.beginPath();
+                guideCtx.arc(cx, cy - r * 0.2, r * 0.24, 0, Math.PI * 2);
+                guideCtx.stroke();
+                // 两侧尾翼
+                guideCtx.beginPath();
+                guideCtx.moveTo(cx - r * 0.5, cy + r * 0.25);
+                guideCtx.lineTo(cx - r * 0.95, cy + r * 0.85);
+                guideCtx.lineTo(cx - r * 0.48, cy + r * 0.75);
+                guideCtx.stroke();
+                guideCtx.beginPath();
+                guideCtx.moveTo(cx + r * 0.5, cy + r * 0.25);
+                guideCtx.lineTo(cx + r * 0.95, cy + r * 0.85);
+                guideCtx.lineTo(cx + r * 0.48, cy + r * 0.75);
+                guideCtx.stroke();
+            }
+            guideCtx.restore();
+        }
+
+        function resizeDrawingCanvas() {
+            const wrap = document.getElementById("canvasWrap");
+            if (!wrap) return;
+            const w = wrap.clientWidth;
+            const h = wrap.clientHeight;
+            if (w <= 0 || h <= 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const targetW = Math.floor(w * dpr);
+            const targetH = Math.floor(h * dpr);
+
+            let backup = null;
+            if (drawCanvas.width > 0 && drawCanvas.height > 0) {
+                backup = document.createElement("canvas");
+                backup.width = drawCanvas.width;
+                backup.height = drawCanvas.height;
+                backup.getContext("2d").drawImage(drawCanvas, 0, 0);
+            }
+
+            drawCanvas.width = targetW;
+            drawCanvas.height = targetH;
+            drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (backup) {
+                drawCtx.drawImage(backup, 0, 0, w, h);
+            }
+            drawTraceGuide();
+        }
+
+        function saveDrawSnapshot() {
+            if (drawCanvas.width > 0 && drawCanvas.height > 0) {
+                try {
+                    state.drawHistory.push(drawCanvas.toDataURL("image/png"));
+                    if (state.drawHistory.length > 20) state.drawHistory.shift();
+                } catch (e) {}
+            }
+        }
+
+        function getCanvasPoint(e) {
+            const rect = drawCanvas.getBoundingClientRect();
+            const pt = e.touches && e.touches.length ? e.touches[0] : e;
+            return {
+                x: pt.clientX - rect.left,
+                y: pt.clientY - rect.top
+            };
+        }
+
+        function handleDrawStart(e) {
+            e.preventDefault();
+            unlockAudioOnGesture();
+            if (drawCanvas.width === 0 || drawCanvas.height === 0) resizeDrawingCanvas();
+            saveDrawSnapshot();
+            const pt = getCanvasPoint(e);
+
+            if (state.drawTool === "stamp") {
+                playSound("stamp");
+                drawCtx.save();
+                drawCtx.globalCompositeOperation = "source-over";
+                drawCtx.font = "40px sans-serif";
+                drawCtx.textAlign = "center";
+                drawCtx.textBaseline = "middle";
+                drawCtx.fillText(state.currentStamp, pt.x, pt.y);
+                drawCtx.restore();
+                return;
+            }
+
+            state.isDrawing = true;
+            drawCtx.beginPath();
+            drawCtx.moveTo(pt.x, pt.y);
+            drawCtx.lineCap = "round";
+            drawCtx.lineJoin = "round";
+            if (state.drawTool === "eraser") {
+                drawCtx.globalCompositeOperation = "destination-out";
+                drawCtx.lineWidth = state.brushSize * 2.4;
+            } else {
+                drawCtx.globalCompositeOperation = "source-over";
+                drawCtx.strokeStyle = state.drawColor;
+                drawCtx.lineWidth = state.brushSize;
+            }
+        }
+
+        function handleDrawMove(e) {
+            if (!state.isDrawing) return;
+            e.preventDefault();
+            const pt = getCanvasPoint(e);
+            drawCtx.lineTo(pt.x, pt.y);
+            drawCtx.stroke();
+        }
+
+        function handleDrawEnd() {
+            if (!state.isDrawing) return;
+            state.isDrawing = false;
+            drawCtx.closePath();
+            drawCtx.globalCompositeOperation = "source-over";
+        }
+
+        /* =====================================================================
+           9. 模块切换与全部事件绑定
+           ===================================================================== */
+        function switchModule(mod) {
+            state.currentModule = mod;
+            document.querySelectorAll("#mainNav .nav-tab").forEach(function (btn) {
+                btn.classList.toggle("active", btn.dataset.module === mod);
+            });
+            ["literacy", "math", "english", "drawing"].forEach(function (name) {
+                document.getElementById("panel-" + name).classList.toggle("hidden", name !== mod);
+            });
+            if (mod === "drawing") {
+                setTimeout(resizeDrawingCanvas, 40);
+            }
+        }
+
+        function initApp() {
+            window.addEventListener("pointerdown", unlockAudioOnGesture, { passive: true });
+            window.addEventListener("touchstart", unlockAudioOnGesture, { passive: true });
+            window.addEventListener("click", unlockAudioOnGesture, { passive: true });
+
+            try {
+                if ("speechSynthesis" in window) {
+                    window.speechSynthesis.getVoices();
+                    populateLocalVoiceSelects();
+                    window.speechSynthesis.onvoiceschanged = function () {
+                        populateLocalVoiceSelects();
+                    };
+                    // iOS Safari 语音列表延迟加载兜底轮询
+                    let pollCount = 0;
+                    const voicePoll = setInterval(function () {
+                        pollCount++;
+                        const list = window.speechSynthesis.getVoices() || [];
+                        if (list.length > 0 || pollCount >= 8) {
+                            populateLocalVoiceSelects();
+                            clearInterval(voicePoll);
+                        }
+                    }, 400);
+                }
+            } catch (e) {}
+
+            loadPersistedData();
+            resizeConfetti();
+            renderLiteracyCards();
+            generateMathQuestion();
+            renderEnglishAbc();
+            renderEnglishWords();
+            renderDrawingControls();
+            syncVoiceModalUI();
+
+            window.addEventListener("resize", function () {
+                resizeConfetti();
+                if (state.currentModule === "drawing") resizeDrawingCanvas();
+            });
+
+            // 顶栏按钮
+            document.getElementById("brandBtn").addEventListener("click", function () {
+                playSound("tap");
+                showToast("🦉 欢迎来到奇妙小乐园，一起快乐学习吧！");
+                speakText("你好呀，欢迎来到奇妙小乐园！", "zh-CN");
+            });
+
+            document.getElementById("soundToggleBtn").addEventListener("click", function () {
+                state.soundEnabled = !state.soundEnabled;
+                const btn = document.getElementById("soundToggleBtn");
+                btn.textContent = state.soundEnabled ? "🔊" : "🔇";
+                btn.classList.toggle("muted", !state.soundEnabled);
+                if (state.soundEnabled) {
+                    playSound("tap");
+                    showToast("声音打开啦！🎵");
+                } else {
+                    stopCurrentSpeech();
+                    showToast("已切换为安静模式 🤫");
+                }
+                updateVoiceStatusPill();
+            });
+
+            // 声音小管家弹窗
+            const voiceModal = document.getElementById("voiceModal");
+            document.getElementById("voiceSettingsBtn").addEventListener("click", function () {
+                playSound("tap");
+                updateVoiceStatusPill();
+                voiceModal.classList.remove("hidden");
+            });
+            document.getElementById("closeVoiceModalBtn").addEventListener("click", function () {
+                playSound("tap");
+                voiceModal.classList.add("hidden");
+            });
+            document.getElementById("doneVoiceModalBtn").addEventListener("click", function () {
+                playSound("tap");
+                voiceModal.classList.add("hidden");
+            });
+
+            document.getElementById("engineSelector").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-engine]");
+                if (!btn) return;
+                playSound("tap");
+                state.voiceEngine = btn.dataset.engine;
+                missingKeyToastShown = false;
+                state.activeEngineLabel = state.voiceEngine === "ai" ? "AI 自然人声" : "本地精选语音（零延迟离线）";
+                saveVoicePrefs();
+                syncVoiceModalUI();
+            });
+
+            document.getElementById("localZhSelect").addEventListener("change", function () {
+                state.localZhVoice = this.value;
+                saveVoicePrefs();
+                playSound("tap");
+            });
+
+            document.getElementById("localEnSelect").addEventListener("change", function () {
+                state.localEnVoice = this.value;
+                saveVoicePrefs();
+                playSound("tap");
+            });
+
+            document.getElementById("personaList").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-voice]");
+                if (!btn) return;
+                playSound("tap");
+                state.aiVoice = btn.dataset.voice;
+                state.aiEmoji = btn.dataset.emoji;
+                state.voiceEngine = "ai";
+                saveVoicePrefs();
+                syncVoiceModalUI();
+                speakText("你好呀，欢迎来到奇妙小乐园！", "zh-CN", btn);
+            });
+
+            document.getElementById("toggleApiKeyEyeBtn").addEventListener("click", function () {
+                playSound("tap");
+                const input = document.getElementById("apiKeyInput");
+                const isPwd = input.type === "password";
+                input.type = isPwd ? "text" : "password";
+                this.textContent = isPwd ? "🙈" : "👁️";
+            });
+
+            document.getElementById("saveApiKeyBtn").addEventListener("click", function () {
+                playSound("tap");
+                const val = (document.getElementById("apiKeyInput").value || "").trim();
+                if (!val) {
+                    showToast("请先粘贴有效的 Gemini API Key 哦~");
+                    return;
+                }
+                state.customApiKey = val;
+                missingKeyToastShown = false;
+                try {
+                    window.localStorage.setItem("wonderland_gemini_api_key", val);
+                } catch (e) {}
+                updateApiKeyStatusUI();
+                updateVoiceStatusPill();
+                showToast("✅ API Key 已仅保存在本机浏览器！");
+            });
+
+            document.getElementById("clearApiKeyBtn").addEventListener("click", function () {
+                playSound("tap");
+                state.customApiKey = "";
+                try {
+                    window.localStorage.removeItem("wonderland_gemini_api_key");
+                } catch (e) {}
+                updateApiKeyStatusUI();
+                updateVoiceStatusPill();
+                showToast("🔒 已清除本机 API Key，恢复纯离线运行");
+            });
+
+            document.getElementById("speedSelector").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-speed]");
+                if (!btn) return;
+                playSound("tap");
+                state.speechSpeed = btn.dataset.speed;
+                saveVoicePrefs();
+                syncVoiceModalUI();
+            });
+
+            document.getElementById("testSoundBtn").addEventListener("click", function () {
+                state.soundEnabled = true;
+                const sBtn = document.getElementById("soundToggleBtn");
+                sBtn.textContent = "🔊";
+                sBtn.classList.remove("muted");
+                playSound("tap");
+                speakText("你好呀，小朋友，欢迎来到奇妙小乐园！", "zh-CN", this);
+                updateVoiceStatusPill();
+            });
+
+            // 主导航切换
+            document.getElementById("mainNav").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-module]");
+                if (!btn) return;
+                playSound("tap");
+                switchModule(btn.dataset.module);
+            });
+
+            // ==================== 趣味识字事件 ====================
+            document.getElementById("litModeTabs").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-lit-mode]");
+                if (!btn) return;
+                playSound("tap");
+                setLiteracyMode(btn.dataset.litMode);
+            });
+
+            document.getElementById("litFilterRow").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-cat]");
+                if (!btn) return;
+                playSound("tap");
+                state.litCategory = btn.dataset.cat;
+                document.querySelectorAll("#litFilterRow .pill-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                if (state.litMode === "cards") renderLiteracyCards();
+                else if (state.litMode === "listen") { state.litListenQueue = []; nextLitListenQuiz(); }
+                else if (state.litMode === "picture") { state.litPicQueue = []; nextLitPictureQuiz(); }
+            });
+
+            document.getElementById("litCardsGrid").addEventListener("click", function (e) {
+                const card = e.target.closest("[data-word]");
+                if (!card) return;
+                playSound("tap");
+                card.classList.remove("animate-pop");
+                void card.offsetWidth;
+                card.classList.add("animate-pop");
+
+                const w = card.dataset.word;
+                if (!state.litLearned.has(w)) {
+                    state.litLearned.add(w);
+                    saveLearned();
+                    if (!card.querySelector(".learned-badge")) {
+                        const badge = document.createElement("span");
+                        badge.className = "learned-badge";
+                        badge.textContent = "✓";
+                        card.insertBefore(badge, card.firstChild);
+                    }
+                }
+                speakText(card.dataset.speech, "zh-CN", card);
+            });
+
+            document.getElementById("litDiffTabs").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-lit-opt]");
+                if (!btn) return;
+                playSound("tap");
+                state.litOptionCount = parseInt(btn.dataset.litOpt, 10);
+                document.querySelectorAll("#litDiffTabs .seg-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                nextLitListenQuiz();
+            });
+
+            document.getElementById("litReplayBtn").addEventListener("click", function () {
+                if (!state.litListenTarget) return;
+                playSound("tap");
+                speakText("请找出：" + state.litListenTarget.word, "zh-CN", this);
+            });
+
+            document.getElementById("litListenOptions").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-word]");
+                if (!btn || btn.disabled || !state.litListenTarget) return;
+                if (btn.dataset.word === state.litListenTarget.word) {
+                    playSound("correct");
+                    state.litStreak += 1;
+                    document.getElementById("litStreak").textContent = String(state.litStreak);
+                    btn.classList.add("correct", "animate-pop");
+                    document.querySelectorAll("#litListenOptions button").forEach(function (b) { b.disabled = true; });
+                    addStar(1);
+                    showToast("🌟 太棒啦，答对咯！奖励一颗小星星！");
+                    speakText("太棒啦，你真聪明！", "zh-CN");
+                    setTimeout(nextLitListenQuiz, 1400);
+                } else {
+                    playSound("wrong");
+                    state.litStreak = 0;
+                    document.getElementById("litStreak").textContent = "0";
+                    btn.classList.remove("animate-shake");
+                    void btn.offsetWidth;
+                    btn.classList.add("wrong", "animate-shake");
+                    showToast("💪 差一点点哦，再听一次试试看！");
+                }
+            });
+
+            document.getElementById("litPictureHintBtn").addEventListener("click", function () {
+                if (!state.litPicTarget) return;
+                playSound("tap");
+                speakText(state.litPicTarget.word, "zh-CN", this);
+            });
+
+            document.getElementById("litPictureOptions").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-word]");
+                if (!btn || btn.disabled || !state.litPicTarget) return;
+                if (btn.dataset.word === state.litPicTarget.word) {
+                    playSound("correct");
+                    state.litPicStreak += 1;
+                    document.getElementById("litPicStreak").textContent = String(state.litPicStreak);
+                    btn.classList.add("correct", "animate-pop");
+                    document.querySelectorAll("#litPictureOptions button").forEach(function (b) { b.disabled = true; });
+                    addStar(1);
+                    showToast("🌟 认字小能手！答对啦！");
+                    speakText(state.litPicTarget.word + "，答对啦！", "zh-CN");
+                    setTimeout(nextLitPictureQuiz, 1400);
+                } else {
+                    playSound("wrong");
+                    state.litPicStreak = 0;
+                    document.getElementById("litPicStreak").textContent = "0";
+                    btn.classList.remove("animate-shake");
+                    void btn.offsetWidth;
+                    btn.classList.add("wrong", "animate-shake");
+                    showToast("💪 再看看上面的图片，点图片可以听提示哦！");
+                }
+            });
+
+            // ==================== 快乐数学事件 ====================
+            document.getElementById("mathDiffTabs").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-math-diff]");
+                if (!btn) return;
+                playSound("tap");
+                state.mathDiff = btn.dataset.mathDiff;
+                document.querySelectorAll("#mathDiffTabs .seg-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                generateMathQuestion();
+            });
+
+            document.getElementById("mathTypeTabs").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-math-type]");
+                if (!btn) return;
+                playSound("tap");
+                state.mathType = btn.dataset.mathType;
+                document.querySelectorAll("#mathTypeTabs .math-type-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                generateMathQuestion();
+            });
+
+            document.getElementById("mathReadBtn").addEventListener("click", function () {
+                playSound("tap");
+                speakText(state.mathQuestionSpeech, "zh-CN", this);
+            });
+
+            document.getElementById("mathOptions").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-ans]");
+                if (!btn || btn.disabled) return;
+                const raw = btn.dataset.ans;
+                const isCorrect = String(state.mathAnswer) === raw;
+
+                if (isCorrect) {
+                    playSound("correct");
+                    state.mathStreak += 1;
+                    state.mathSolved += 1;
+                    document.getElementById("mathStreak").textContent = String(state.mathStreak);
+                    document.getElementById("mathSolved").textContent = String(state.mathSolved);
+                    btn.classList.add("animate-pop");
+                    document.querySelectorAll("#mathOptions button").forEach(function (b) { b.disabled = true; });
+
+                    if (state.mathStreak > 0 && state.mathStreak % 5 === 0) {
+                        addStar(3); // 本题1星 + 额外奖励2星
+                        launchConfetti(80);
+                        document.getElementById("trophyText").textContent =
+                            "连续答对 " + state.mathStreak + " 题，额外奖励 2 颗小星星！";
+                        document.getElementById("trophyModal").classList.remove("hidden");
+                        speakText("哇，连续答对" + state.mathStreak + "题，你是小小数学冠军！", "zh-CN");
+                    } else {
+                        addStar(1);
+                        showToast("🎉 算得真准！奖励一颗小星星！");
+                        speakText("答对啦，真厉害！", "zh-CN");
+                        setTimeout(generateMathQuestion, 1300);
+                    }
+                } else {
+                    playSound("wrong");
+                    state.mathStreak = 0;
+                    document.getElementById("mathStreak").textContent = "0";
+                    btn.classList.remove("animate-shake");
+                    void btn.offsetWidth;
+                    btn.classList.add("animate-shake");
+                    showToast("💪 没关系，再仔细算一算哦！");
+                }
+            });
+
+            document.getElementById("closeTrophyBtn").addEventListener("click", function () {
+                playSound("tap");
+                document.getElementById("trophyModal").classList.add("hidden");
+                generateMathQuestion();
+            });
+
+            // ==================== 英语启蒙事件 ====================
+            document.getElementById("engModeTabs").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-eng-mode]");
+                if (!btn) return;
+                playSound("tap");
+                setEnglishMode(btn.dataset.engMode);
+            });
+
+            document.getElementById("engFilterRow").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-ecat]");
+                if (!btn) return;
+                playSound("tap");
+                state.engCategory = btn.dataset.ecat;
+                document.querySelectorAll("#engFilterRow .pill-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                if (state.engMode === "words") renderEnglishWords();
+                else if (state.engMode === "listen") { state.engListenQueue = []; nextEngListenQuiz(); }
+                else if (state.engMode === "spell") { state.engSpellQueue = []; nextEngSpellQuiz(); }
+            });
+
+            document.getElementById("engAbcGrid").addEventListener("click", function (e) {
+                const card = e.target.closest("[data-en]");
+                if (!card) return;
+                playSound("tap");
+                card.classList.remove("animate-pop");
+                void card.offsetWidth;
+                card.classList.add("animate-pop");
+                speakText(card.dataset.en, "en-US", card);
+            });
+
+            document.getElementById("engWordsGrid").addEventListener("click", function (e) {
+                const card = e.target.closest("[data-en]");
+                if (!card) return;
+                playSound("tap");
+                card.classList.remove("animate-pop");
+                void card.offsetWidth;
+                card.classList.add("animate-pop");
+                speakText(card.dataset.en, "en-US", card);
+            });
+
+            document.getElementById("engReplayBtn").addEventListener("click", function () {
+                if (!state.engListenTarget) return;
+                playSound("tap");
+                speakText(state.engListenTarget.en, "en-US", this);
+            });
+
+            document.getElementById("engListenOptions").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-en]");
+                if (!btn || btn.disabled || !state.engListenTarget) return;
+                if (btn.dataset.en === state.engListenTarget.en) {
+                    playSound("correct");
+                    btn.classList.add("correct", "animate-pop");
+                    document.querySelectorAll("#engListenOptions button").forEach(function (b) { b.disabled = true; });
+                    addStar(1);
+                    showToast("🌟 Awesome! 答对啦！");
+                    speakText("Awesome! Great job!", "en-US");
+                    setTimeout(nextEngListenQuiz, 1400);
+                } else {
+                    playSound("wrong");
+                    btn.classList.remove("animate-shake");
+                    void btn.offsetWidth;
+                    btn.classList.add("wrong", "animate-shake");
+                    showToast("💪 Try again! 再听一次试试看！");
+                }
+            });
+
+            document.getElementById("engSpellReplayBtn").addEventListener("click", function () {
+                if (!state.engSpellTarget) return;
+                playSound("tap");
+                speakText(state.engSpellTarget.en, "en-US", this);
+            });
+
+            document.getElementById("engSpellOptions").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-letter]");
+                if (!btn || btn.disabled || !state.engSpellTarget) return;
+                const expected = state.engSpellTarget.en.charAt(0).toUpperCase();
+                if (btn.dataset.letter === expected) {
+                    playSound("correct");
+                    const blank = document.getElementById("spellBlankChar");
+                    if (blank) {
+                        blank.textContent = expected;
+                        blank.style.color = "#059669";
+                        blank.style.borderColor = "#34D399";
+                    }
+                    btn.classList.add("animate-pop");
+                    document.querySelectorAll("#engSpellOptions button").forEach(function (b) { b.disabled = true; });
+                    addStar(1);
+                    showToast("🌟 拼对啦！" + state.engSpellTarget.en + "！");
+                    speakText(state.engSpellTarget.en + "! Wonderful!", "en-US");
+                    setTimeout(nextEngSpellQuiz, 1500);
+                } else {
+                    playSound("wrong");
+                    btn.classList.remove("animate-shake");
+                    void btn.offsetWidth;
+                    btn.classList.add("animate-shake");
+                    showToast("💪 再听听首字母发音试试看！");
+                }
+            });
+
+            // ==================== 小小画板事件 ====================
+            document.getElementById("traceRow").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-trace]");
+                if (!btn) return;
+                playSound("tap");
+                state.traceTemplate = btn.dataset.trace;
+                document.querySelectorAll("#traceRow .pill-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                drawTraceGuide();
+            });
+
+            document.getElementById("colorPalette").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-color]");
+                if (!btn) return;
+                playSound("tap");
+                state.drawColor = btn.dataset.color;
+                state.drawTool = "brush";
+                document.querySelectorAll("#colorPalette .color-dot").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                document.querySelectorAll("#drawModeTools .tool-chip").forEach(function (b) {
+                    b.classList.toggle("active", b.dataset.tool === "brush");
+                });
+                document.querySelectorAll("#stampRow .stamp-btn").forEach(function (b) {
+                    b.classList.remove("active");
+                });
+            });
+
+            document.getElementById("brushSizes").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-size]");
+                if (!btn) return;
+                playSound("tap");
+                state.brushSize = parseInt(btn.dataset.size, 10);
+                document.querySelectorAll("#brushSizes .size-dot-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+            });
+
+            document.getElementById("drawModeTools").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-tool]");
+                if (!btn) return;
+                playSound("tap");
+                state.drawTool = btn.dataset.tool;
+                document.querySelectorAll("#drawModeTools .tool-chip").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                document.querySelectorAll("#stampRow .stamp-btn").forEach(function (b) {
+                    b.classList.remove("active");
+                });
+            });
+
+            document.getElementById("stampRow").addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-stamp]");
+                if (!btn) return;
+                playSound("tap");
+                state.drawTool = "stamp";
+                state.currentStamp = btn.dataset.stamp;
+                document.querySelectorAll("#stampRow .stamp-btn").forEach(function (b) {
+                    b.classList.toggle("active", b === btn);
+                });
+                document.querySelectorAll("#drawModeTools .tool-chip").forEach(function (b) {
+                    b.classList.remove("active");
+                });
+            });
+
+            document.getElementById("undoBtn").addEventListener("click", function () {
+                playSound("tap");
+                if (state.drawHistory.length === 0) {
+                    showToast("已经回到最开始啦~ 🎨");
+                    return;
+                }
+                const last = state.drawHistory.pop();
+                const img = new Image();
+                img.onload = function () {
+                    const w = drawCanvas.clientWidth;
+                    const h = drawCanvas.clientHeight;
+                    drawCtx.globalCompositeOperation = "source-over";
+                    drawCtx.clearRect(0, 0, w, h);
+                    drawCtx.drawImage(img, 0, 0, w, h);
+                };
+                img.src = last;
+            });
+
+            const clearModal = document.getElementById("clearModal");
+            document.getElementById("clearBtn").addEventListener("click", function () {
+                playSound("tap");
+                clearModal.classList.remove("hidden");
+            });
+            document.getElementById("cancelClearBtn").addEventListener("click", function () {
+                playSound("tap");
+                clearModal.classList.add("hidden");
+            });
+            document.getElementById("confirmClearBtn").addEventListener("click", function () {
+                playSound("tap");
+                saveDrawSnapshot();
+                drawCtx.globalCompositeOperation = "source-over";
+                drawCtx.clearRect(0, 0, drawCanvas.clientWidth, drawCanvas.clientHeight);
+                clearModal.classList.add("hidden");
+                showToast("画板干干净净啦，开始创作吧！🎨");
+            });
+
+            document.getElementById("saveBtn").addEventListener("click", function () {
+                playSound("correct");
+                try {
+                    const out = document.createElement("canvas");
+                    out.width = drawCanvas.width;
+                    out.height = drawCanvas.height;
+                    const oCtx = out.getContext("2d");
+                    oCtx.fillStyle = "#FFFFFF";
+                    oCtx.fillRect(0, 0, out.width, out.height);
+                    oCtx.drawImage(guideCanvas, 0, 0);
+                    oCtx.drawImage(drawCanvas, 0, 0);
+
+                    const link = document.createElement("a");
+                    link.download = "奇妙小乐园作品_" + Date.now() + ".png";
+                    link.href = out.toDataURL("image/png");
+                    link.click();
+                    addStar(1);
+                    showToast("💾 作品保存好啦，奖励一颗小星星！");
+                } catch (e) {
+                    showToast("保存时遇到了一点小问题哦~");
+                }
+            });
+
+            drawCanvas.addEventListener("mousedown", handleDrawStart);
+            drawCanvas.addEventListener("mousemove", handleDrawMove);
+            window.addEventListener("mouseup", handleDrawEnd);
+            drawCanvas.addEventListener("touchstart", handleDrawStart, { passive: false });
+            drawCanvas.addEventListener("touchmove", handleDrawMove, { passive: false });
+            window.addEventListener("touchend", handleDrawEnd);
+        }
+
+        document.addEventListener("DOMContentLoaded", initApp);
+    })();
+    </script>
+</body>
+</html>
